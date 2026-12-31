@@ -49,3 +49,11 @@ img.entrant{opacity:0!important}
 #viewer:has(.entrant){min-height:320px}
 .carta-mapa atles-llibres,#cityMap atles-llibres{color:#332b24;z-index:700;background:#f6f1e6;border-radius:50%}
 @media(max-width:560px){#recordDetailInfo dl{grid-template-columns:110px minmax(0,1fr)}.cap-carta strong{font-size:14px}.bloc-carta{padding:10px}.lectura summary{padding:12px}.lectura summary>span{font-size:12px}#textGran{padding:12px}.lectura .contingut{padding:0 9px 10px}}
+
+atles-llibres {width:min(110px,72%);aspect-ratio:162.5 / 90}
+.carta-mapa,.carta-mapa atles-llibres,#cityMap atles-llibres{background:var(--bg-nav);color:var(--ink)}
+.carta-mapa .leaflet-bar a,.carta-mapa .leaflet-bar a:hover{background:var(--bg-card);color:var(--ink);border-color:var(--line)}
+.carta-mapa .leaflet-bar a:hover{background:var(--bg-hover)}
+.carta-mapa .leaflet-bar a.leaflet-disabled{color:var(--muted)}
+.carta-mapa .leaflet-bar{border:1px solid var(--line);box-shadow:none}
+.carta-mapa .leaflet-tooltip{background:var(--bg-card);color:var(--ink);border-color:var(--line)}

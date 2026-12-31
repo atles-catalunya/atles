@@ -1,31 +1,20 @@
 (()=>{
-const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-class Llibres extends HTMLElement{
- connectedCallback(){
-  if(!this.firstChild){
-   this.setAttribute('role','status');this.setAttribute('aria-label','Carregant la imatge');
-   this.innerHTML='<svg viewBox="0 0 140 140" aria-hidden="true">'+[0,1,2,3].map(()=>'<rect x="-6" y="-32.5" width="12" height="65" fill="currentColor"/>').join('')+'</svg>';
-   this.bars=[...this.querySelectorAll('rect')];
-  }
-  this.draw(0);visible.observe(this)
- }
- disconnectedCallback(){visible.unobserve(this);active.delete(this)}
- draw(time){
-  let t=reduce.matches?0:time%2350;
-  this.bars.forEach((bar,i)=>{
-    const x=41.5+19*i;
-    const smooth=x=>{x=Math.min(1,Math.max(0,x));return x*x*x*(10+x*(6*x-15))};
-    const a=smooth((t-150-(3-i)*64)/610),b=smooth((t-960)/1050),c=smooth((t-1740-i*40)/440);
-    const r=a*(1-c),l=1+.19*Math.sin(b*Math.PI);
-    const angle=(i===3?19:0)*(1-a)+90*a+270*b+(i===3?19:0)*c;
-    bar.setAttribute('transform','translate('+(x+(70-x)*r+5*Math.sin(a*Math.PI))+' '+(70+10*Math.sin(a*Math.PI)) +') rotate('+angle+') scale(1 '+l+')')
-  })
- }
+const watch=new IntersectionObserver(entries=>{for(const {target,isIntersecting} of entries){if(isIntersecting&&target.isConnected)target.start();else cancelAnimationFrame(target.frame)}});
+const dt=1/600, fall=[0]; let a=0,v=.16,impact=0;
+for(let j=1;j<1500;j++){v+=(30*Math.sin(a)-.55*v)*dt;a+=v*dt;if(a>=Math.PI/2){a=Math.PI/2;v=-Math.abs(v)*.10;if(!impact)impact=j*dt;}fall.push(a);}
+const fallTime=impact+.22,cycle=fallTime+.63;
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*x*(10+x*(-15+6*x));};
+function gravity(t){const n=Math.min(fall.length-2,Math.max(0,t/dt)),i=Math.floor(n);return (fall[i]+(fall[i+1]-fall[i])*(n-i))*180/Math.PI;}
+class AtlesLoader extends HTMLElement {
+ connectedCallback(){if(this.shadowRoot){watch.observe(this);return;}const root=this.attachShadow({mode:'open'});root.innerHTML=`<style>:host{display:inline-flex;vertical-align:middle;width:calc(var(--atles-size,32px)*2.5);color:var(--atles-color,currentColor)}svg{display:block;width:100%;height:auto;overflow:visible}</style><svg viewBox="0 0 162.5 90" aria-hidden="true"><g fill="currentColor">${Array.from({length:4},(_,i)=>`<rect x="0" y="-65" width="12" height="65" transform="translate(${10+i*19} 78)"/>`).join('')}</g></svg>`;this.books=[...root.querySelectorAll('rect')];this.poses=this.books.map(()=>({a:0,h:0}));this.motion=matchMedia('(prefers-reduced-motion: reduce)');this.drawStatic();watch.observe(this);}
+ drawStatic(){this.books[3].setAttribute("transform","translate(88.28 78) rotate(-19.1)")}
+ disconnectedCallback(){watch.unobserve(this);cancelAnimationFrame(this.frame);this.resolveFinish?.();this.resolveFinish=null;}
+ start(){if(!this.books)return;cancelAnimationFrame(this.frame);this.resolveFinish?.();this.resolveFinish=null;this.active=true;this.setAttribute('role','status');this.setAttribute('aria-label','Carregant');this.setAttribute('aria-busy','true');this.previous=this.poses.map(p=>({...p}));this.started=this.changed=performance.now();this.frame=requestAnimationFrame(this.draw);}
+ finish(){if(!this.books)return Promise.resolve();if(!this.active)return this.finishing||Promise.resolve();this.active=false;this.previous=this.poses.map(p=>({...p}));this.changed=performance.now();this.finishing=new Promise(resolve=>this.resolveFinish=resolve);return this.finishing;}
+ draw=(now)=>{const reduced=this.motion.matches;for(let i=0;i<4;i++){let angle=0,h=0;if(this.active&&!reduced){const t=((now-this.started)/1000*1.08+cycle-(3-i)*.065)%cycle;if(t<fallTime)angle=gravity(t);else if(t<fallTime+.04)angle=90;else if(t<fallTime+.40){const u=(t-fallTime-.04)/.36;angle=90*(1-ease(u));h=13*Math.sin(Math.PI*u)**2;}const k=ease((now-this.changed)/330);angle=this.previous[i].a*(1-k)+angle*k;h=this.previous[i].h*(1-k)+h*k;}else{const k=reduced?1:ease((now-this.changed)/500);angle=this.previous[i].a*(1-k)+(i===3?19.1:0)*k;h=this.previous[i].h*(1-k);}this.poses[i]={a:angle,h};const dx=65*Math.sin(angle*Math.PI/180);this.books[i].setAttribute('transform',`translate(${10+i*19+dx} ${78-h}) rotate(${-angle})`);}if(!this.active&&(reduced||now-this.changed>=500)){this.setAttribute('aria-busy','false');this.removeAttribute('aria-label');this.removeAttribute('role');this.resolveFinish?.();this.resolveFinish=null;return;}if(!reduced)this.frame=requestAnimationFrame(this.draw);};
 }
-const active=new Set();let frame=0;
-function animate(now){frame=0;for(const e of active)e.draw(now-e.start);if(active.size&&!reduce.matches)frame=requestAnimationFrame(animate)}
-const visible=new IntersectionObserver(entries=>{for(const {target:e,isIntersecting:on} of entries){if(on&&e.isConnected){active.add(e);e.start=performance.now()}else active.delete(e)}if(!frame)frame=requestAnimationFrame(animate)});
-customElements.define('atles-llibres',Llibres);
+if(!customElements.get('atles-llibres'))customElements.define('atles-llibres',AtlesLoader);
+
 const pending=new WeakMap();
 function stop(img){pending.get(img)?.remove();pending.delete(img);img.classList.remove('entrant')}
 function start(img){
@@ -45,14 +34,15 @@ document.querySelectorAll('img').forEach(start);
 })();
 const seglesCarta=[1500,1550,1600,1650,1700,1750,1823,1840,1859,1890,1903];
 const baseCarta='https://www.barcelona.cat/museuhistoria/cartahistorica/';
-let miniCarta=null,observaCarta;
-function netejaCarta(){observaCarta?.disconnect();miniCarta?.remove();miniCarta=null;document.getElementById('blocCarta')?.remove()}
+let miniCarta=null,observaCarta,actualitzaTema;
+new MutationObserver(()=>actualitzaTema?.()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+function netejaCarta(){actualitzaTema=null;observaCarta?.disconnect();miniCarta?.remove();miniCarta=null;document.getElementById('blocCarta')?.remove()}
 function llocHistoric(n,scene){
  const txt=[n.map_title,n.title,scene?.title,lectures[n.id].orig.join(' '),scene?.label].join(' ');
  if(/santa mar[ií]a del pi\b/i.test(txt))return {lat:41.38188,lng:2.17388,label:'Santa Maria del Pi',role:'subject'};
  if(/santa mar[ií]a del mar\b/i.test(txt))return {lat:41.38396,lng:2.18192,label:'Santa Maria del Mar',role:'subject'};
  const point=scene?.locations[0];if(!point)return null;
- return {...point,label:llocsCa[scene.label]||scene.label.split(' · ')[0]}
+ return {...point,label:llocsCa[scene.label]||scene.label}
 }
 function cartaPerFitxa(n){
  netejaCarta();
@@ -62,21 +52,23 @@ function cartaPerFitxa(n){
  const any=Number(n.year)||null;
  const nearest=any?seglesCarta.reduce((a,b)=>Math.abs(a-any)<=Math.abs(b-any)?a:b):null;
  const box=create('div','bloc-carta'),head=create('div','cap-carta'),title=create('strong',null,'Barcelona històrica'),list=create('select');
- box.id='blocCarta';list.setAttribute('aria-label','Any de la Carta Històrica');if(!any)list.add(new Option('Tria un any',''));
- for(const y of seglesCarta)list.add(new Option(y,y));list.value=nearest||'';
+ box.id='blocCarta';list.setAttribute('aria-label','Any de la Carta Històrica');
+ for(const y of seglesCarta)list.add(new Option(y,y));list.value=nearest||(lloc?.lng<2.131?1840:1903);
  title.prepend(icona('map'));head.append(title,list);
  const status=create('div','carta-data'),area=create('div','carta-mapa'),legend=create('div','carta-lloc');
  area.setAttribute('aria-label','Carta Històrica de Barcelona');area.setAttribute('role','region');
- legend.textContent=lloc?({viewpoint:'Punt de vista aproximat',scene:'Zona de l’escena',subject:'Lloc representat'}[lloc.role]||'Ubicació aproximada')+' · '+lloc.label:(group==='City plans'?'Vista general de la ciutat':'Sense localització precisa');
+ legend.textContent=lloc?.area_m?'Zona aproximada · '+lloc.label:lloc?({viewpoint:'Punt de vista aproximat',scene:'Zona de l’escena',subject:'Lloc representat'}[lloc.role]||'Ubicació aproximada')+' · '+lloc.label:(group==='City plans'?'Vista general de la ciutat':'Sense localització precisa');
  const credit=create('div','carta-font');credit.innerHTML='<a target="_blank" rel="noopener" href="'+baseCarta+'">Carta Històrica de Barcelona · MUHBA ↗</a> · Adaptació cartogràfica · <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA 4.0</a>';
- box.append(head,status,area,legend,credit);
+ box.append(head,status,area,legend);
+ if(lloc?.area_m)box.append(create('div','carta-data',scene.description));
+ box.append(credit);
  el('recordDetailInfo').after(box);
  let overlay,marker,wait;
  function loadYear(){
   const y=+list.value;
   area.hidden=!y;legend.hidden=!y;
   if(!y){status.textContent='Obra sense data. Tria una època per consultar el mapa.';return}
-  status.textContent=(any?'Obra · '+String(n.dateLabel||any).replace(/^c\s*\.\s*/,'c. ')+'   /   ':'Sense data   /   ')+'Mapa · '+y+(nearest&&nearest!==any&&y===nearest?' (any disponible més proper)':'');
+  status.textContent=(any?'Obra · '+String(n.dateLabel||any).replace(/^c\s*\.\s*/,'c. ')+'   /   ':'Obra sense data · Mapa de referència · ')+(any?'Mapa · ':'')+y+(nearest&&nearest!==any&&y===nearest?' (any disponible més proper)':'');
   const west=['1823','1840'].includes(String(y))?8288:8289;
   if(!miniCarta){
    miniCarta=L.map(area,{attributionControl:false,scrollWheelZoom:false,zoomSnap:0.25,minZoom:13,maxZoom:18,zoomControl:false,keyboard:true});
@@ -90,16 +82,22 @@ function cartaPerFitxa(n){
   const center=lloc?[lloc.lat,lloc.lng]:[41.383,2.176];
   const target=lloc&&bounds.contains(center);
   const city=[41.383,2.176];
-  if(target&&m.distance(center,city)>900){
+  if(target&&lloc.area_m){m.fitBounds(L.latLng(center).toBounds(lloc.area_m*2.4).extend(city),{padding:[16,16],maxZoom:15,animate:false})}else if(target&&m.distance(center,city)>900){
    m.fitBounds([center,city],{paddingTopLeft:[50,44],paddingBottomRight:[28,26],maxZoom:15,animate:false})
   }else m.setView(target?center:city,target?(lloc.role==='subject'?16:15):14,{animate:false});
-  legend.hidden=!!lloc&&!target;
+  legend.hidden=false;
+  if(lloc)legend.textContent=legend.textContent.replace(' (fora del mapa)','')+(target?'':' (fora del mapa)');
   wait=create('atles-llibres');area.append(wait);
-  const img=L.imageOverlay('./carta/'+y+'.svg',bounds,{alt:'Barcelona l’any '+y,interactive:false});
+  const ruta=()=> './carta/'+(document.documentElement.dataset.theme==='dark'?'fosc':'clar')+'/'+y+'.svg';
+  const img=L.imageOverlay(ruta(),bounds,{alt:'Barcelona l’any '+y,interactive:false});
   overlay=img;
-  img.once('load',()=>{if(overlay!==img||miniCarta!==m)return;wait.remove();
-   if(target){marker=L.marker(center,{title:lloc.label,alt:lloc.label,icon:L.divIcon({className:'agulla',iconSize:[28,36],iconAnchor:[14,34],html:'<svg viewBox="0 0 28 36"><path d="M14 34C11 30 2 21 2 14a12 12 0 0 1 24 0c0 7-9 16-12 20Z" fill="#a31722" stroke="white" stroke-width="2"/><circle cx="14" cy="14" r="4.5" fill="white"/></svg>'})}).addTo(m).bindTooltip(lloc.label,{direction:'top',offset:[0,-33]})}
-  }).once('error',()=>{if(overlay===img){wait.remove();status.textContent='Mapa no disponible. Consulta la font del MUHBA.'}}).addTo(m)
+  actualitzaTema=()=>{if(overlay===img){area.append(wait);img.setUrl(ruta())}};
+  img.on('load',()=>{if(overlay!==img||miniCarta!==m)return;wait.remove();
+   if(marker)marker.remove();
+   if(target&&lloc.area_m){
+     marker=L.circle(center,{radius:lloc.area_m,color:'var(--madder-fg)',weight:2,dashArray:'5 4',fillOpacity:.18}).addTo(m).bindTooltip(lloc.label)
+   }else if(target){marker=L.marker(center,{title:lloc.label,alt:lloc.label,icon:L.divIcon({className:'agulla',iconSize:[28,36],iconAnchor:[14,34],html:'<svg viewBox="0 0 28 36"><path d="M14 34C11 30 2 21 2 14a12 12 0 0 1 24 0c0 7-9 16-12 20Z" fill="#a31722" stroke="white" stroke-width="2"/><circle cx="14" cy="14" r="4.5" fill="white"/></svg>'})}).addTo(m).bindTooltip(lloc.label,{direction:'top',offset:[0,-33]})}
+  }).on('error',()=>{if(overlay===img){wait.remove();status.textContent='Mapa no disponible. Consulta la font del MUHBA.'}}).addTo(m)
  }
  list.onchange=loadYear;loadYear()
 }
