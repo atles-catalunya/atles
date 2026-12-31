@@ -1,55 +1,362 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ca">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Atles — Arxiu visual de Catalunya</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191919">
+<meta name="description" content="Atles de Catalunya. Pròximament.">
+
+<title>Atles de Catalunya — Pròximament</title>
+
 <style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    background: #191919;
+    color: #F2F0EC;
+}
+
 body {
-  margin: 0;
-  background: #191919;
-  color: #f5f3ef;
-  font-family: Arial, sans-serif;
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
+    font-family: Arial, Helvetica, sans-serif;
 }
-main { text-align: center; }
+
+main {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+}
+
+.identity {
+    width: min(100%, 420px);
+    text-align: center;
+}
+
 .logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  font-size: 80px;
-  font-weight: 800;
-  letter-spacing: -4px;
+    width: 100%;
+    height: auto;
+    display: block;
+    overflow: visible;
 }
-.dot {
-  width: 24px;
-  height: 24px;
-  background: #E63236;
-  border-radius: 50%;
+
+.soon {
+    font-size: 14px;
+    color: #A3A3A3;
+    letter-spacing: .04em;
+    margin: 24px 0 0;
 }
-.subtitle {
-  font-size: 12px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-}
-.status {
-  margin-top: 48px;
-  color: #999;
-  font-size: 13px;
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+    }
 }
 </style>
 </head>
+
 <body>
 <main>
-  <div class="logo">
-    <span class="dot"></span>atles
-  </div>
-  <p class="subtitle">Arxiu visual de Catalunya</p>
-  <p class="status">Pròximament</p>
+<section class="identity" aria-label="Atles de Catalunya">
+
+<svg class="logo"
+     viewBox="30 15 340 125"
+     xmlns="http://www.w3.org/2000/svg"
+     role="img"
+     aria-label="Atles de Catalunya">
+
+    <!-- Four books -->
+    <g fill="#CF3E3D" id="books">
+        <rect x="42" y="35" width="12" height="65"/>
+        <rect x="61" y="35" width="12" height="65"/>
+        <rect x="80" y="35" width="12" height="65"/>
+        <path d="M99 38 L110.5 34 L132 96 L120.5 100 Z"/>
+    </g>
+
+    <!-- Custom vector wordmark -->
+    <g fill="#F2F0EC" id="wordmark">
+
+        <!-- a -->
+        <path fill-rule="evenodd"
+            d="M148 64 Q148 49 169 49 Q191 49 191 68
+            V100 H179 V94 Q172 102 160 101
+            Q145 100 145 86 Q145 71 163 70
+            L179 69 V66 Q179 59 169 59
+            Q160 59 160 65 Z
+            M179 78 L166 79 Q157 80 157 87
+            Q157 93 165 93 Q179 93 179 81 Z"/>
+
+        <!-- t -->
+        <path d="M201 35 H213 V50 H226 V61
+            H213 V84 Q213 90 220 90 H226
+            V100 H216 Q201 100 201 85
+            V61 H194 V50 H201 Z"/>
+
+        <!-- l -->
+        <rect x="233" y="35" width="12" height="65"/>
+
+        <!-- e -->
+        <path fill-rule="evenodd"
+            d="M299 79 H264 Q265 91 277 91
+            Q285 91 288 85 H299
+            Q295 101 277 101 Q252 101 252 75
+            Q252 49 276 49 Q300 49 299 79 Z
+            M264 70 H287 Q286 59 276 59
+            Q266 59 264 70 Z"/>
+
+        <!-- s -->
+        <path d="M305 85 H317 Q318 92 329 92
+            Q339 92 339 86 Q339 82 327 79
+            Q306 75 306 64 Q306 49 328 49
+            Q348 49 350 64 H338
+            Q337 58 328 58 Q318 58 318 63
+            Q318 67 330 70 Q351 74 351 86
+            Q351 101 329 101 Q307 101 305 85 Z"/>
+
+        <!-- Subtitle -->
+        <text x="145" y="124"
+              font-size="13"
+              font-family="Arial,sans-serif"
+              letter-spacing="2.8">DE CATALUNYA</text>
+
+    </g>
+</svg>
+
+<p class="soon" id="soon">Pròximament</p>
+
+</section>
 </main>
+
+<script>
+(() => {
+
+    const g = document.getElementById('books');
+    const word = document.getElementById('wordmark');
+    const soon = document.getElementById('soon');
+
+    // Accessibility: display the static logo
+    // when reduced motion is preferred.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const ns = 'http://www.w3.org/2000/svg';
+
+    const bars = Array.from(
+        { length: 4 },
+        () => document.createElementNS(ns, 'polygon')
+    );
+
+    g.replaceChildren(...bars);
+
+    // Smooth interpolation.
+    const ease = x => {
+        x = Math.max(0, Math.min(1, x));
+        return x * x * x * (10 + x * (-15 + 6 * x));
+    };
+
+    // Falling-book physics.
+    const dt = 1 / 600;
+    const fall = [0];
+
+    let a = 0;
+    let v = .16;
+    let impact = 0;
+
+    for (let j = 1; j < 1500; j++) {
+
+        v += (30 * Math.sin(a) - .55 * v) * dt;
+        a += v * dt;
+
+        if (a >= Math.PI / 2) {
+            a = Math.PI / 2;
+            v = -Math.abs(v) * .1;
+
+            if (!impact) {
+                impact = j * dt;
+            }
+        }
+
+        fall.push(a);
+    }
+
+    const end = impact + .22;
+    const cycle = end + .63;
+
+    function gravity(t) {
+
+        const n = Math.max(
+            0,
+            Math.min(fall.length - 2, t / dt)
+        );
+
+        const i = Math.floor(n);
+
+        return (
+            fall[i] +
+            (fall[i + 1] - fall[i]) * (n - i)
+        ) * 180 / Math.PI;
+    }
+
+    // Individual book motion.
+    function pose(t, i) {
+
+        t = (
+            (t * 1.08 + cycle - (3 - i) * .065)
+            % cycle + cycle
+        ) % cycle;
+
+        let a = 0;
+        let h = 0;
+
+        if (t < end) {
+
+            a = gravity(t);
+
+        } else if (t < end + .04) {
+
+            a = 90;
+
+        } else if (t < end + .40) {
+
+            const u = (t - end - .04) / .36;
+
+            a = 90 * (1 - ease(u));
+            h = 13 * Math.sin(Math.PI * u) ** 2;
+        }
+
+        return { a, h };
+    }
+
+    // Preserve the original book proportions
+    // and horizontal separation during rotation.
+    function points(i, a, h) {
+
+        const r = a * Math.PI / 180;
+        const c = Math.cos(r);
+        const s = Math.sin(r);
+
+        const x = 42 + i * 19 + 65 * s;
+
+        return [
+            [0, -65],
+            [12, -65],
+            [12, 0],
+            [0, 0]
+        ].map(([u, v]) => [
+            x + u * c + v * s,
+            100 - h - u * s + v * c
+        ]);
+    }
+
+    // Exact final logo geometry.
+    const final = i => i === 3
+        ? [
+            [99, 38],
+            [110.5, 34],
+            [132, 96],
+            [120.5, 100]
+        ]
+        : points(i, 0, 0);
+
+    // Animation timings, in seconds.
+    const loading = 5;
+    const transition = .7;
+    const hold = 3;
+
+    const total =
+        loading + transition + hold + transition;
+
+    let start;
+
+    function frame(now) {
+
+        start ??= now;
+
+        const t = ((now - start) / 1000) % total;
+
+        let k = 0;
+        let phase = t;
+
+        // Reveal the complete wordmark.
+        if (
+            t >= loading &&
+            t < loading + transition
+        ) {
+
+            k = ease((t - loading) / transition);
+            phase = loading;
+
+        // Hold the complete logo.
+        } else if (
+            t >= loading + transition &&
+            t < loading + transition + hold
+        ) {
+
+            k = 1;
+            phase = loading;
+
+        // Return to the centered loading symbol.
+        } else if (
+            t >= loading + transition + hold
+        ) {
+
+            k = 1 - ease(
+                (t - loading - transition - hold)
+                / transition
+            );
+
+            phase = 0;
+        }
+
+        // Horizontal translation ONLY.
+        // The Y-axis remains fixed at zero.
+        g.setAttribute(
+            'transform',
+            `translate(${(200 - 76.5) * (1 - k)} 0)`
+        );
+
+        // Reveal the wordmark and subtitle.
+        word.style.opacity = ease(k);
+
+        word.setAttribute(
+            'transform',
+            `translate(${8 * (1 - k)} 0)`
+        );
+
+        soon.style.opacity = ease(k);
+
+        // Interpolate between the falling books
+        // and the final static logo.
+        bars.forEach((bar, i) => {
+
+            const p = pose(phase, i);
+            const from = points(i, p.a, p.h);
+            const to = final(i);
+
+            bar.setAttribute(
+                'points',
+                from.map(([x, y], j) =>
+                    `${x + (to[j][0] - x) * k},` +
+                    `${y + (to[j][1] - y) * k}`
+                ).join(' ')
+            );
+        });
+
+        requestAnimationFrame(frame);
+    }
+
+    word.style.opacity = 0;
+    soon.style.opacity = 0;
+
+    requestAnimationFrame(frame);
+
+})();
+</script>
+
 </body>
 </html>
