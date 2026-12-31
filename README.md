@@ -1,42 +1,10 @@
-# 🔴 atles
+# Atles de Catalunya
+Preliminary GitHub Pages catalogue. Unzip this folder and place its contents in the Pages publishing directory. Keep the existing CNAME if the domain is already configured.
 
-**Arxiu visual de Catalunya · Visual Archive of Catalonia**
+Open index.html to preview the catalogue online. The initial image filter shows 14 published copies. Select All records to include the remaining catalogue entries. The publication list is a snapshot. Adding a file on Commons does not add it to this build automatically.
 
-[atles.es](https://atles.es)
+The numeric directories serve existing Commons links on a root domain such as atles.es. Each redirects to a fragment in the main catalogue. The 404 page also handles other numeric copy paths on GitHub Pages. On a project site, include the repository name before the numeric path.
 
-## Sobre el projecte
+Preview and full-size scans load from Wikimedia on demand. Credits, rights information and original scans are available via the record panel. No map or engraving images are in this package. The fonts and interface elements are bundled. The regional map chronology has no published regional images yet.
 
-Atles és un projecte independent de documentació, catalogació i difusió del patrimoni visual de Catalunya.
-
-L'arxiu té com a objectiu reunir, contextualitzar i relacionar representacions històriques del territori, des de la cartografia i els gravats fins a les vistes panoràmiques, els dibuixos arquitectònics i altres testimonis gràfics.
-
-La primera fase del projecte se centra en Barcelona i les seves representacions entre els segles XV i XX, amb una futura ampliació al conjunt del territori català.
-
-## L'arxiu
-
-- **Catàleg** — Consulta i classificació de documents visuals.
-- **Cronologia** — Evolució de les representacions al llarg del temps.
-- **Llinatges** — Relacions entre originals, edicions, còpies i derivacions.
-- **Constel·lacions** — Exploració de les connexions entre documents.
-- **Llocs** — Contextualització geogràfica de les representacions.
-
-## Principis
-
-- Accés obert al patrimoni visual.
-- Rigor documental i transparència de les fonts.
-- Identificadors permanents i metadades estructurades.
-- Preservació de la integritat dels documents originals.
-- Respecte pels drets d'autor i les institucions de procedència.
-- Interoperabilitat amb repositoris i arxius públics.
-
-## Infraestructura
-
-El projecte es desenvolupa amb tecnologies web obertes i preveu la integració amb GitHub Pages, Wikimedia Commons i OpenStreetMap.
-
-Les reproduccions digitals es vinculen, sempre que sigui possible, amb les fonts institucionals originals.
-
----
-
-**Atles — Arxiu visual de Catalunya**
-
-[atles.es](https://atles.es) · [GitHub](https://github.com/atles-catalunya)
+The complete research catalogue is embedded in the HTML, including records outside the initial filter. Review catalogue text for publication clearance before making the repository public.
