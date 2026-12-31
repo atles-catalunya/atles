@@ -1,0 +1,51 @@
+#treeMode,#timelineMode,#constellationMode,#detailChronology,#detailLineage,#detailConstellation,#historyPreview,#workspace,#chronologyPanel,#constellationPanel,#scenePreview{display:none!important}
+.icona-fitxa{flex:0 0 18px;display:inline-flex;align-items:center;vertical-align:middle;color:inherit}
+.icona-fitxa svg{width:18px;height:18px;fill:currentColor}
+#recordDetailInfo dt,.cap-carta strong,details.lectura summary strong{display:flex;align-items:center;gap:8px}
+#recordDetailInfo dl{grid-template-columns:minmax(118px,30%) minmax(0,1fr)}
+#recordDetailInfo dt{font-size:13px;font-weight:550;line-height:1.24}
+#recordDetailInfo dd{align-content:center}
+#recordDetail .lectura,.bloc-carta,.parella .catala,.textCos .parella .catala,html[data-theme] .parella .catala{
+ background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:11px;font:400 15px/1.48 var(--font);text-align:left}
+#recordDetail details.lectura{margin:14px 0;overflow:hidden;grid-column:1/-1;grid-row:auto}
+.lectura summary,.cap-carta,.lectura-cap{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lectura summary{list-style:none;cursor:pointer;padding:14px}
+.lectura summary::-webkit-details-marker{display:none}
+.lectura summary>span,.carta-data,.carta-font{color:var(--muted);font-size:13px}
+.lectura summary>span{margin-left:auto}
+.lectura summary:after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:0 5px 3px}
+.lectura[open] summary:after{transform:rotate(225deg);margin-top:5px}
+.lectura summary:hover{background:var(--bg-hover)}
+.lectura .contingut{padding:0 14px 14px}
+.lectura-cap{margin:0 0 10px}
+.parella{gap:12px;align-items:start}
+.parella>div{border-radius:10px;padding:18px;min-height:0}
+.parella .original{font-size:clamp(18px,1.45cqi,22px)}
+.parella .original.cursiva{font-size:clamp(23px,2cqi,31px)}
+.parella .catala .paragrafs p{font-family:var(--font);line-height:1.52;text-align:left;margin:0 0 .85em;letter-spacing:normal}
+.parella .catala .paragrafs p:last-child{margin-bottom:0}
+.parella .catala .paragrafs p.titolText{font-weight:650;font-size:1.06em}
+.parella .catala .paragrafs p.pendent{color:var(--muted);font-weight:400}
+.parella .catala{display:block}
+.textCos .parella>div{padding:clamp(15px,2cqi,34px)}
+#textGran .textCos .catala{font-size:clamp(15px,1.2cqi,19px)}
+#textGran .textCos{padding:2px}
+#textGran{font-family:var(--font)}
+.bloc-carta{padding:14px;margin:16px 0;min-width:0}
+.cap-carta select{color:var(--ink);background:var(--card);border:1px solid var(--line);font:600 14px var(--font);border-radius:6px;padding:5px 8px}
+.carta-mapa{height:clamp(230px,31vh,400px);border-radius:7px;isolation:isolate;background:#f6f1e6;margin:12px 0;z-index:0}
+.carta-mapa img.leaflet-image-layer{max-width:none!important;max-height:none!important}
+.carta-data{margin-top:5px}
+.carta-font{margin-top:6px;font-size:12px}
+.carta-font a{color:inherit;text-underline-offset:2px}
+.carta-lloc{font-size:14px}
+.agulla svg{width:28px;height:36px;display:block}
+.espera-host{position:relative}
+atles-llibres{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(72px,64%);aspect-ratio:1;pointer-events:none;z-index:5;color:var(--ink);animation:apareix .16s ease both}
+atles-llibres svg{width:100%;height:100%;display:block;position:static!important;inset:auto!important;background:none!important}
+@keyframes apareix{from{opacity:0}to{opacity:1}}
+img.entrant{opacity:0!important}
+#recordDetailImage.entrant,#big.entrant,.viewPhoto.entrant{min-height:230px}
+#viewer:has(.entrant){min-height:320px}
+.carta-mapa atles-llibres,#cityMap atles-llibres{color:#332b24;z-index:700;background:#f6f1e6;border-radius:50%}
+@media(max-width:560px){#recordDetailInfo dl{grid-template-columns:110px minmax(0,1fr)}.cap-carta strong{font-size:14px}.bloc-carta{padding:10px}.lectura summary{padding:12px}.lectura summary>span{font-size:12px}#textGran{padding:12px}.lectura .contingut{padding:0 9px 10px}}

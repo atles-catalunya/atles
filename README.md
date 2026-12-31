@@ -4,8 +4,16 @@ Descomprimeix el paquet i copia tots els fitxers a la carpeta de publicació, al
 
 ## Lectura de les làmines
 
-Tria Text → Llegendes revisades per obrir les sis estampes del setge. Prem Amplia per comparar el text i la traducció. El filtre Amb text inclou títols i fragments. Les traduccions automàtiques són esborranys i necessiten una revisió lingüística i històrica. Els colors són estimacions de les imatges disponibles i les fonts són aproximacions modernes. Les fitxes sense mostra de color utilitzen un fons neutre fix. Les fonts locals es distribueixen amb les seves llicències.
+Tria Text → Llegendes revisades per obrir les sis estampes del setge. Després de les metadades, obre Transcripció i prem Amplia per comparar el text i la traducció. El filtre Amb text inclou títols i fragments. Les traduccions automàtiques són esborranys i necessiten una revisió lingüística i històrica. Els colors són estimacions de les imatges disponibles i les fonts són aproximacions modernes. Les fitxes sense mostra de color utilitzen un fons neutre fix. Les fonts locals es distribueixen amb les seves llicències.
 
 ## Edició
 
 A lectures.js cada clau identifica una fitxa. Els camps orig i ca contenen paràgrafs, amb el títol al primer lloc. El camp style admet serif, cursiva, italica i gotica. Els camps paper i ink indiquen els colors hexadecimals. Actualitza state quan acabis la revisió. Les fitxes de la sèrie revisada comencen amb Llegenda. Els crèdits i la procedència de les imatges es conserven a sources.js. Els documents de l’AHCB pendents de verificació només es mostren directament en la previsualització local, excepte les còpies ja disponibles a Commons. L’accés als documents externs depèn de cada institució.
+
+## Barcelona històrica
+
+La carpeta carta conté onze mapes vectorials locals del centre de Barcelona i l’entorn. Són adaptacions de la [Carta Històrica de Barcelona](https://www.barcelona.cat/museuhistoria/cartahistorica/) del MUHBA, Ajuntament de Barcelona. S’han convertit les tessel·les vectorials de nivell 14 a SVG, se n’ha delimitat l’extensió i se n’han adaptat els colors i les capes. Els mapes adaptats es distribueixen amb la llicència [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Cal conservar l’atribució, limitar-ne l’ús a finalitats no comercials i compartir les adaptacions amb la mateixa llicència.
+
+La fitxa tria el mapa més proper a l’any de l’obra. En cas d’empat tria l’anterior. Si no hi consta cap data, cal triar l’any al desplegable. El marcador indica l’indret representat, la zona o el punt de vista segons les dades disponibles. No s’hi afegeix cap marcador si no se’n coneix la ubicació o si queda fora del mapa. El mapa de procedència identifica per separat els llocs d’edició i conservació.
+
+Les icones de metadades són de Microsoft Fluent UI System Icons (llicència MIT a Fluent-LICENSE.txt). La cronologia, la genealogia i la constel·lació estan desactivades. Les dades es conserven per poder-les recuperar.

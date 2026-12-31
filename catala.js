@@ -1,8 +1,8 @@
 function presentText(id,host){
  const d=lectures[id];if(!d)return;
- const area=document.createElement('div');area.className='lectura';area.lang='ca';
+ const area=document.createElement('div');area.className='contingut';area.lang='ca';
  const pair=create('div','parella'),left=create('div','original '+d.style),right=create('div','catala');
- const top=create('div','lectura-cap');top.append(create('strong',null,'Transcripció i traducció'));
+ const top=create('div','lectura-cap');top.append(create('strong',null,'Original i traducció al català'));
  const expand=create('button','subtle','Amplia');expand.type='button';expand.onclick=()=>{
  const dialog=el('textGran');dialog.querySelector('.textCos').replaceChildren(pair.cloneNode(true),foot.cloneNode(true));dialog.showModal();dialog.scrollTop=0
  };top.append(expand);
@@ -18,7 +18,7 @@ function presentText(id,host){
  write(right,d.ca,'Traducció pendent de revisió.');
  pair.append(left,right);
  const foot=create('div','estatText',d.state);
- area.append(top,pair,foot);host.prepend(area)
+ area.append(top,pair,foot);host.append(area)
 }
 const lex={
  "Atles de Catalunya · Catalogue": "Atles de Catalunya · Catàleg",
