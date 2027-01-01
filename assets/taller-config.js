@@ -57,8 +57,55 @@ document.addEventListener('DOMContentLoaded', () => {
       img.src = url.href;
     } else full();
   }
+  const categories=['Plànols i mapes','Plànols amb vistes','Vistes','Façanes i alçats','Interiors','Detalls arquitectònics','Altres representacions'];
+  const simplify=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  function classify(card){
+    const ids=card.dataset.copies.split(' ');
+    const id=ids.find(k=>byId.get(k)?.certainty!=='provisional')||ids[0];
+    const n=byId.get(id),group=cards.get(id)?.dataset.group;
+    const ref=edificisAtles.records[id]?.find(v=>v.landmark===filter.value);
+    const kind=simplify([ref?.depiction,ref?.role,n?.editorialKind].join(' '));
+    const title=simplify([card.querySelector('.index-title')?.textContent,n?.map_title].join(' '));
+    const facet=text=>{
+      if(/\b(interiors?|interieure?s?|interno|inside|claustre|claustro|cloister|nau central|nave central)\b/.test(text))return 4;
+      if(/\b(detalls?|detalles?|details?|particolare|capitells?|capiteles?|chapiteaux|rosassa|roseton|portada|portalada)\b/.test(text))return 5;
+      if(/\b(facana|facanes|facadas?|fachadas?|facades?|facciata|frontispici|alcats?|alzados?|elevations?|elevacio|elevacion|front elevation)\b/.test(text))return 3;
+      return -1;
+    };
+    const specific=facet(kind);
+    if(specific>=0)return specific;
+    if(group==='Plans with views'||kind.includes('planols amb vistes'))return 1;
+    if(['City plans','Regional maps','Harbour plans'].includes(group)||/\b(planols?|planta|mapes?)\b/.test(kind))return 0;
+    const hint=facet(title);
+    if(hint>=0)return hint;
+    if(/\b(planta|ground plan|floor plan|planol|plano de)\b/.test(title))return 0;
+    if(['Panoramas','Harbour views','Bird’s-eye views','Street scenes','Travel scenes','Buildings'].includes(group)||/\b(vistes?|panoramiques?|views?|vues?|vistas?)\b/.test(kind+' '+title))return 2;
+    return 6;
+  }
+  const headingStyle=document.createElement('style');
+  headingStyle.textContent=`
+    #indexGrid .building-group{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:14px 0 -4px;color:var(--ink);font:inherit;font-size:19px;font-weight:650;line-height:1.3}
+    #indexGrid .building-group:first-child{margin-top:2px}
+    #indexGrid .building-group small{font-size:14px;font-weight:400;color:inherit;opacity:.72;font-variant-numeric:tabular-nums}
+    #indexGrid .building-group:after{content:"";align-self:center;flex:1;height:1px;background:var(--line);margin-left:4px}
+  `;
+  document.head.append(headingStyle);
   function refresh(){
-    if (filter.value) grid.querySelectorAll('.index-card').forEach(c=>frame(c,filter.value));
+    if(!filter.value||grid.querySelector('.building-group'))return;
+    const groups=categories.map(()=>[]);
+    for(const card of grid.querySelectorAll('.index-card')){
+      groups[classify(card)].push(card);
+      frame(card,filter.value);
+    }
+    if(!groups.some(g=>g.length))return;
+    const output=document.createDocumentFragment();
+    groups.forEach((items,i)=>{
+      if(!items.length)return;
+      const h=document.createElement('h2'),count=document.createElement('small');
+      h.className='building-group';h.textContent=categories[i];count.textContent=items.length;
+      h.append(count);output.append(h,...items);
+    });
+    grid.replaceChildren(output);
   }
   new MutationObserver(refresh).observe(grid,{childList:true});
   refresh();
