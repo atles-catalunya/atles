@@ -32,6 +32,17 @@ def apply(db,p):
     for rect,doc in [(e['here'],r),(e['other'],other)]:
      if rect is None:continue
      if doc is other:check(e['peerImage']==doc['image'] and e['peerSize']==doc['size'],'Ha canviat la imatge relacionada')
+     if isinstance(rect,list) and rect and isinstance(rect[0],list):
+      check(doc['size'] and 3<=len(rect)<=512 and all(isinstance(p,list) and len(p)==2 and all(type(x)==int and 0<=x<=limit for x,limit in zip(p,doc['size'])) for p in rect),'Polígon incorrecte')
+      edges=list(zip(rect,rect[1:]+rect[:1]))
+      check(len(set(map(tuple,rect)))==len(rect) and abs(sum(a*d-b*c for (a,b),(c,d) in edges))>=2,'Polígon degenerat')
+      def cross(a,b,c):return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])
+      for i,(a,b) in enumerate(edges):
+       for c,d in edges[i+2:]:
+        if d==a:continue
+        if cross(a,b,c)*cross(a,b,d)<=0 and cross(c,d,a)*cross(c,d,b)<=0:
+         check(any(max(a[k],b[k])<min(c[k],d[k]) or max(c[k],d[k])<min(a[k],b[k]) for k in (0,1)),'Polígon creuat')
+      continue
      check(doc['size'] and isinstance(rect,list) and len(rect)==4 and all(type(n)==int for n in rect),'Fragment incorrecte')
      x,y,w,h=rect
      check(min(x,y)>=0 and min(w,h)>0 and x+w<=doc['size'][0] and y+h<=doc['size'][1],'Fragment fora de la imatge')
