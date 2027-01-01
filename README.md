@@ -47,3 +47,8 @@ Descomprimeix el ZIP i copia el seu contingut directament a l’arrel de publica
 ## Interfície simplificada
 
 La capçalera mostra només la marca Atles i la navegació activa. El catàleg obre i tanca les fitxes directament, sense transicions entre imatges ni ampliació en passar-hi el cursor. Es conserven la càrrega animada de llibres i el visor.
+
+## Edificis i monuments
+El registre d'autoritats es conserva a edificis.json. Les relacions individuals són al camp landmarks de cada record.json i de iiif/catalogue.json; els punts publicats en Canvas verificats són anotacions IIIF tagging. Les coordenades geogràfiques, quan són conegudes, s'inclouen a iiif/landmarks.geojson. Les posicions de la làmina són xywh, amb dimensions exactes de Canvas i certesa pròpia. No es traslladen automàticament entre còpies ni s'assignen edificis per mera proximitat.
+Al catàleg, tria un edifici a Filtres o cerca'l pel nom. A la fitxa, prem el nom per consultar totes les referències. Els punts sobre la imatge són opcionals i només apareixen quan coincideix la digitalització. Les identificacions provisionals (marcadors discontinus) requereixen revisió. Un plànol georeferenciat no garanteix que cada edifici sigui visible.
+data/Edificis_revisio.csv conté les referències inicials; els registres sense identificació es marquen pendents, no absents. El registre també inclou edificis sense cap referència identificada encara.
