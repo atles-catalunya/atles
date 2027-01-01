@@ -15,7 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const r = edificisAtles.records[id]?.find(ref =>
       ref.landmark === landmark && ref.region?.xywh &&
       (mateixaImatge(img.src, ref.region.image) || (media[id].direct && mateixaImatge(media[id].files?.[0],ref.region.image))))?.region;
-    if (!r) return;
+    if (r) crop(img,r,landmark);
+  }
+  function crop(img,r,landmark,missing) {
     const [x,y,w,h] = r.xywh, W = r.width, H = r.height;
     if (![x,y,w,h,W,H].every(Number.isFinite) || Math.min(w,h,W,H)<=0 ||
         x<0 || y<0 || x+w>W || y+h>H) return;
@@ -30,7 +32,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fallback = () => {
       img.onload = img.onerror = null;
       img.removeAttribute('style');
-      img.src = original;
+      if(missing) missing(); else img.src = original;
     };
     const full = () => {
       img.onerror = fallback;
@@ -60,4 +62,89 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   new MutationObserver(refresh).observe(grid,{childList:true});
   refresh();
+  const style=document.createElement('style');
+  style.textContent=`
+  #edificiToggle,#edificiOverlay{display:none!important}
+  .atles-strip{display:flex;gap:6px;overflow-x:auto;align-items:stretch;padding:10px 0 3px}
+  .atles-strip .related-copy{flex:0 0 96px;box-sizing:border-box;border:1px solid transparent;color:inherit;text-decoration:none;overflow-wrap:anywhere}
+  .atles-strip .related-copy:is(:hover,:focus-visible,.hit){background:var(--brand-soft);border-color:var(--brand);outline-offset:-2px}
+  .atles-strip .atles-cut{position:relative;width:100%;aspect-ratio:11/7;overflow:hidden;border-radius:2px;display:grid;place-items:center;background:var(--brand-soft)}
+  .atles-cut img{display:block;width:100%;height:100%}
+  .atles-cut:empty:after{content:'Sense detall';font-size:11px;opacity:.72}
+  .atles-tip{position:fixed;pointer-events:none;z-index:2147483647;background:#232322;color:white;padding:5px 9px;border-radius:4px;font:500 14px/1.3 system-ui;max-width:min(260px,80vw)}
+  `;
+  document.head.append(style);
+  const tip=create('div','atles-tip');
+  tip.hidden=true;
+  let active;
+  function clear(){tip.hidden=true;active?.classList.remove('hit');active=null}
+  const refs=id=>edificisAtles.records[id]||[];
+  const name=ref=>edificisAtles.landmarks[ref.landmark].name;
+  actualitzaPuntsEdifici=clear;
+  mostraEdificis=n=>{
+    clear();
+    const info=el('recordDetailInfo');
+    info.querySelector('.edifici-ref')?.remove();
+    if(!refs(n.id).length)return;
+    const section=create('section','edifici-ref'),head=create('strong',null,'Edificis i monuments');
+    head.prepend(icona('building_bank'));
+    const strip=create('div','atles-strip');
+    for(const ref of refs(n.id)){
+      const link=edificiLink(ref,'related-copy'),cut=create('span','atles-cut');
+      link.replaceChildren(cut,create('span',null,name(ref)));
+      link.title=[ref.role,ref.confidence,ref.evidence].filter(Boolean).join(' · ');
+      const r=ref.region;
+      if(r?.xywh && r.image && media[n.id] && (mateixaImatge(el('recordDetailImage').src,r.image) ||
+        (media[n.id].direct && mateixaImatge(media[n.id].files?.[0],r.image)))){
+        const img=new Image();img.alt='';img.decoding='async';cut.append(img);
+        crop(img,r,ref.landmark,()=>img.remove());
+      }
+      strip.append(link);
+    }
+    section.append(head,strip);info.insertBefore(section,info.querySelector(':scope > .iiif-record'));
+  };
+  if(detailState.id && !el('recordDetail').hidden)mostraEdificis(byId.get(detailState.id));
+
+  function inside(r,x,y){
+    const [a,b,w,h]=r.xywh;
+    if(x<a||x>a+w||y<b||y>b+h)return false;
+    const p=r.polygon;
+    if(!p||p.length<3)return true;
+    let hit=false;
+    for(let i=0,j=p.length-1;i<p.length;j=i++){
+      const [u,v]=p[i],[s,t]=p[j];
+      if((v>y)!=(t>y)&&x<(s-u)*(y-v)/(t-v)+u)hit=!hit;
+    }
+    return hit;
+  }
+  function track(img,host){
+    host.addEventListener('pointermove',e=>{
+      if(!img.naturalWidth || !img.complete)return clear();
+      const b=img.getBoundingClientRect(),aspect=img.naturalWidth/img.naturalHeight;
+      const w=Math.min(b.width,b.height*aspect),h=w/aspect;
+      const x=(e.clientX-b.left-(b.width-w)/2)/w,y=(e.clientY-b.top-(b.height-h)/2)/h;
+      const id=routes.get(img.getAttribute('src'))?.id||detailState.id;
+      let best=-1,area=Infinity;
+      refs(id).forEach(({region:r},i)=>{
+        if(!r?.xywh||!mateixaImatge(img.currentSrc||img.src,r.image)||Math.abs(aspect*r.height/r.width-1)>.012)return;
+        const size=r.xywh[2]*r.xywh[3]/(r.width*r.height);
+        if(size<area&&inside(r,x*r.width,y*r.height)){area=size;best=i}
+      });
+      if(best<0)return clear();
+      const target=img.closest('dialog')||document.body;
+      if(tip.parentNode!==target)target.append(tip);
+      const item=document.querySelector('.atles-strip')?.children[best];
+      if(active!==item){active?.classList.remove('hit');active=item;active?.classList.add('hit')}
+      tip.textContent=name(refs(id)[best]);tip.hidden=false;
+      tip.style.left=Math.max(5,Math.min(innerWidth-tip.offsetWidth-6,e.clientX+12))+'px';
+      tip.style.top=(e.clientY>tip.offsetHeight+16?e.clientY-tip.offsetHeight-10:e.clientY+14)+'px';
+    });
+    for(const event of ['pointerleave','pointercancel','click'])host.addEventListener(event,clear);
+    img.addEventListener('load',clear);
+  }
+  track(el('recordDetailImage'),el('recordDetailZoom'));
+  track(el('big'),el('big'));
+  el('viewer').addEventListener('close',clear);
+  window.addEventListener('scroll',clear,true);
+  window.addEventListener('blur',clear);
 });
