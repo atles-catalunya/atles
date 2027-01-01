@@ -1,0 +1,38 @@
+/* Capçalera: marca, navegació, cerca i accions. */
+main .filters {
+ display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;
+ gap:12px;min-height:54px;padding-block:7px;
+}
+#atlesHome{padding:0;margin:0;border:0;justify-self:start}
+#atlesHome svg{width:106px;height:auto;display:block}
+main .filters #view {
+ display:flex;align-items:center;align-self:center;justify-content:flex-start;
+ gap:3px;min-height:0;width:auto;margin:0;overflow:visible;
+}
+main .filters #view button,main .filters #view #iiifMode {
+ display:inline-flex;align-items:center;justify-content:center;flex:none;
+ height:36px;min-height:36px;padding:0 10px;gap:6px;border:0;border-radius:6px;
+ color:var(--muted);font-size:13px;white-space:nowrap;text-decoration:none;
+}
+main .filters #view button[aria-pressed=true]{color:var(--ink);background:var(--brand-soft)}
+#view button[aria-pressed=true]:after{display:none}
+main .filters .filter-fields{display:flex;flex:none;min-width:0;gap:4px;margin:0;padding:0;align-items:center;justify-content:flex-end;flex-wrap:nowrap}
+main .filters .searchbox{min-width:0;max-width:360px;flex:1 1 180px;margin:0}
+main .filters .filter-fields button{order:initial;flex:none;width:36px;height:36px;min-height:36px;padding:0;gap:2px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+main .filters #filterToggle:has(.filter-badge:not(:empty)){width:auto;padding-inline:7px}
+#filterToggle .filter-badge:empty{display:none}
+main .filters #total{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){
+ main .filters{grid-template-columns:auto minmax(0,1fr);gap:6px 10px;min-height:0}
+ #atlesHome{grid-column:1;grid-row:1}
+ #atlesHome svg{width:91px}
+ main .filters #view{grid-column:2;grid-row:1;justify-content:flex-end;min-width:0}
+ main .filters #view button,main .filters #view #iiifMode{padding:0 7px;font-size:12px;gap:4px}
+ main .filters .filter-fields{grid-column:1/-1;grid-row:2}
+ main .filters .searchbox{max-width:none}
+}
+@media(max-width:370px){
+ #atlesHome svg{width:78px}
+ main .filters #view button,main .filters #view #iiifMode{padding-inline:5px;gap:3px}
+ main .filters #view button .icon{width:14px;height:14px}
+}

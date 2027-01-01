@@ -43,3 +43,7 @@ El taller `georeferencia.html` permet consultar les 853 fitxes, seleccionar pare
 ## Instal·lació completa
 
 Descomprimeix el ZIP i copia el seu contingut directament a l’arrel de publicació de GitHub Pages (no el fitxer ZIP). Conserva els fitxers ocults, especialment .nojekyll, i CNAME. Es recomana GitHub Desktop o Git per pujar totes les carpetes en un únic commit. Les digitalitzacions institucionals es continuen carregant des de les fonts externes; el paquet no és una còpia fora de línia dels originals.
+
+## Interfície simplificada
+
+La capçalera mostra només la marca Atles i la navegació activa. El catàleg obre i tanca les fitxes directament, sense transicions entre imatges ni ampliació en passar-hi el cursor. Es conserven la càrrega animada de llibres i el visor.

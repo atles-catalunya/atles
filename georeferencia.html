@@ -1,7 +1,17 @@
 <!doctype html>
 <html lang="ca" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Georeferenciació · Atles de Catalunya</title><link rel="stylesheet" href="./iiif/leaflet.css"><link rel="stylesheet" href="./iiif/georeferencia.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('barcelonaArchiveThemeWhite')==='dark'?'dark':'light'}catch{}</script></head>
 <body>
-<header><a class="brand" href="./">Atles de Catalunya</a><span class="nav-label">Georeferenciació</span><button id="theme" class="ghost" aria-label="Canvia de tema">◐</button></header>
+<header><a class="brand" href="./" aria-label="Atles · Inici"><svg class="logo" viewBox="40 31 315 74" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<g fill="#CF3E3D" id="books">
+<rect x="42" y="35" width="12" height="65"/><rect x="61" y="35" width="12" height="65"/><rect x="80" y="35" width="12" height="65"/><path d="M99 38 L110.5 34 L132 96 L120.5 100 Z"/>
+</g>
+<g fill="currentColor" id="wordmark">
+<path fill-rule="evenodd" d="M148 64 Q148 49 169 49 Q191 49 191 68 V100 H179 V94 Q172 102 160 101 Q145 100 145 86 Q145 71 163 70 L179 69 V66 Q179 59 169 59 Q160 59 160 65 Z M179 78 L166 79 Q157 80 157 87 Q157 93 165 93 Q179 93 179 81 Z"/>
+<path d="M201 35 H213 V50 H226 V61 H213 V84 Q213 90 220 90 H226 V100 H216 Q201 100 201 85 V61 H194 V50 H201 Z"/><rect x="233" y="35" width="12" height="65"/>
+<path fill-rule="evenodd" d="M299 79 H264 Q265 91 277 91 Q285 91 288 85 H299 Q295 101 277 101 Q252 101 252 75 Q252 49 276 49 Q300 49 299 79 Z M264 70 H287 Q286 59 276 59 Q266 59 264 70 Z"/>
+<path d="M305 85 H317 Q318 92 329 92 Q339 92 339 86 Q339 82 327 79 Q306 75 306 64 Q306 49 328 49 Q348 49 350 64 H338 Q337 58 328 58 Q318 58 318 63 Q318 67 330 70 Q351 74 351 86 Q351 101 329 101 Q307 101 305 85 Z"/>
+
+</g></svg></a><span class="nav-label">Georeferenciació</span><button id="theme" class="ghost" aria-label="Canvia de tema">◐</button></header>
 <main>
 <section class="overview"><div><h1>Georeferenciació</h1><div id="stats" class="subtle" aria-live="polite">Carregant el catàleg…</div></div><div class="actions"><a class="button" href="./iiif/collection.json" target="_blank">Col·lecció IIIF</a><a class="button" href="./iiif/locations.geojson" download>GeoJSON</a><a class="button" href="./iiif/revisio.csv" download>Revisió CSV</a></div></section>
 <section class="layout">

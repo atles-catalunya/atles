@@ -1139,34 +1139,6 @@ main .filters{margin:0 calc(-1 * var(--margin)) 12px;padding:6px var(--margin);b
 @media(max-width:720px){#recordDetail .dialog-name{font-size:15px}#recordDetail .dialog-top{gap:4px}#recordDetail .dialog-actions{gap:0}.index-sub small{font-size:9px}}
 </style><style>#historyPreview .timeThumb{width:clamp(62px,18%,112px);aspect-ratio:11/7;object-fit:cover;border-radius:5px}
 #historyPreview strong{flex:1}
-@media(prefers-reduced-motion:no-preference){
- .index-image img{transition:transform 160ms ease-out}
- @media(hover:hover){.index-card:hover .index-image img{transform:scale(1.025)}}
- :root[data-route]{--travel:380ms;--curve:cubic-bezier(.22,.76,.21,1)}
- :root[data-route="study"]{--travel:465ms}
- :root[data-route="return"]{--travel:325ms}
- :root[data-route="swap"]{--travel:285ms}
- :root[data-route]::view-transition{pointer-events:none}
- :root[data-route]::view-transition-group(*){animation-duration:var(--travel);animation-timing-function:var(--curve)}
- :root[data-route]::view-transition-group(print-image){z-index:3}
- :root[data-route]::view-transition-group(record-card){z-index:2}
- :root[data-route]::view-transition-image-pair(print-image),
- :root[data-route]::view-transition-image-pair(record-card){overflow:hidden;border-radius:10px;animation:archiveCorners var(--travel) var(--curve) both}
- :root[data-route]::view-transition-image-pair(record-card){animation:none}
- :root[data-route]::view-transition-old(*),:root[data-route]::view-transition-new(*){height:100%;width:100%;object-fit:cover;mix-blend-mode:normal;animation:none}
- :root[data-route]::view-transition-new(root){animation:archiveReveal 175ms ease-out both}
- :root[data-route]::view-transition-new(record-card){animation:archiveReveal 155ms 65ms ease-out both}
- :root[data-route]::view-transition-new(print-image){animation:archiveReveal 125ms calc(var(--travel) * .48) ease-in-out both}
- :root[data-route="return"]::view-transition-image-pair(print-image){animation-direction:reverse}
- @keyframes archiveReveal{from{opacity:0}to{opacity:1}}
- @keyframes archiveCorners{from{border-radius:9px}to{border-radius:1px}}
-}
-@media(prefers-reduced-motion:no-preference){
- :root[data-route]::view-transition-old(record-card){animation:archiveReveal 95ms ease-in reverse both}
- :root[data-route]::view-transition-new(record-card){animation-delay:35ms}
- :root[data-route]::view-transition-old(root){animation:archiveReveal 130ms ease-in reverse both}
- :root[data-route]::view-transition-new(print-image){animation-delay:calc(var(--travel) * .34)}
-}
 </style><style>:root[data-theme=light]{--bg-page:#fff;--bg-nav:#fff;--bg-card:#fff;--text-secondary:#625f59}
 #recordDetail .dialog-top{align-items:flex-start;border-bottom:0;padding:16px 0 10px;gap:12px}
 #recordDetail .dialog-name{font-size:clamp(18px,1.55vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.22;display:block;overflow:visible}
@@ -1398,7 +1370,7 @@ img[src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2
 #tree .tag,.related-copy span,.k span{white-space:normal}
 @media(max-width:1080px){#atlesHome svg{width:94px}#atlesHome{padding-right:9px;margin-right:0}}
 @media(max-width:700px){#atlesHome{order:0;border:0}main .filters .filter-fields{order:1;flex:1 1 185px;min-width:0}main .filters #view{order:2;flex:1 0 100%}#atlesHome svg{width:90px}#indexGrid .index-sub small{font-size:clamp(9px,2.42vw,11px);letter-spacing:-.045em}}
-</style><style>.index-image.unpublished.linked:before,.record-detail-image.linked:disabled:before{content:'View at archive ↗'}#sheet .meta{flex-basis:100%;overflow-wrap:anywhere}</style><link rel="stylesheet" href="./assets/lectura.css"><link rel="stylesheet" href="./assets/fitxa.css?v=20261231b"><style>#view #iiifMode{display:inline-flex;align-items:center;padding:7px 9px;border-radius:5px;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}#view #iiifMode:hover{background:var(--bg-hover)}.iiif-record{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;margin-top:12px;display:grid;gap:6px}.iiif-record strong{display:flex;gap:7px;align-items:center}.iiif-status{font-size:13px;color:var(--muted)}.iiif-links{display:flex;gap:9px;flex-wrap:wrap}.iiif-links a{font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}</style></head><body>
+</style><style>.index-image.unpublished.linked:before,.record-detail-image.linked:disabled:before{content:'View at archive ↗'}#sheet .meta{flex-basis:100%;overflow-wrap:anywhere}</style><link rel="stylesheet" href="./assets/lectura.css"><link rel="stylesheet" href="./assets/fitxa.css?v=20261231b"><style>#view #iiifMode{display:inline-flex;align-items:center;padding:7px 9px;border-radius:5px;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none}#view #iiifMode:hover{background:var(--bg-hover)}.iiif-record{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:12px;margin-top:12px;display:grid;gap:6px}.iiif-record strong{display:flex;gap:7px;align-items:center}.iiif-status{font-size:13px;color:var(--muted)}.iiif-links{display:flex;gap:9px;flex-wrap:wrap}.iiif-links a{font-size:13px;color:var(--ink);text-decoration:underline;text-underline-offset:2px}</style><link rel="stylesheet" href="./assets/capcalera.css?v=2"></head><body>
 <!-- Microsoft Fluent UI System Icons (MIT). https://github.com/microsoft/fluentui-system-icons
 MIT License
 
@@ -1455,7 +1427,7 @@ SOFTWARE.
 </symbol></svg>
 <main>
 
-<div class="filters"><a id="atlesHome" href="./index.html" aria-label="Atles de Catalunya · Catalogue"><svg class="logo" viewBox="40 31 315 99" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Atles de Catalunya">
+<div class="filters"><a id="atlesHome" href="./index.html" aria-label="Atles · Inici"><svg class="logo" viewBox="40 31 315 74" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <g fill="#CF3E3D" id="books">
 <rect x="42" y="35" width="12" height="65"/><rect x="61" y="35" width="12" height="65"/><rect x="80" y="35" width="12" height="65"/><path d="M99 38 L110.5 34 L132 96 L120.5 100 Z"/>
 </g>
@@ -1464,8 +1436,8 @@ SOFTWARE.
 <path d="M201 35 H213 V50 H226 V61 H213 V84 Q213 90 220 90 H226 V100 H216 Q201 100 201 85 V61 H194 V50 H201 Z"/><rect x="233" y="35" width="12" height="65"/>
 <path fill-rule="evenodd" d="M299 79 H264 Q265 91 277 91 Q285 91 288 85 H299 Q295 101 277 101 Q252 101 252 75 Q252 49 276 49 Q300 49 299 79 Z M264 70 H287 Q286 59 276 59 Q266 59 264 70 Z"/>
 <path d="M305 85 H317 Q318 92 329 92 Q339 92 339 86 Q339 82 327 79 Q306 75 306 64 Q306 49 328 49 Q348 49 350 64 H338 Q337 58 328 58 Q318 58 318 63 Q318 67 330 70 Q351 74 351 86 Q351 101 329 101 Q307 101 305 85 Z"/>
-<text x="145" y="124" font-size="13" font-family="Arial,sans-serif" letter-spacing="2.8">DE CATALUNYA</text>
-</g></svg></a><div id="view" aria-label="Archive views"><button id="galleryMode" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-gallery"></use></svg>Catalogue</button><button id="treeMode" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-tree"></use></svg>Lineages</button><button id="timelineMode" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-history"></use></svg>Chronology</button><button id="constellationMode" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-tree"></use></svg>Constellation</button><button id="placesMode" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-map"></use></svg>Places</button><a id="iiifMode" href="./georeferencia.html" title="Georeferenciació IIIF">IIIF</a></div><div class="filter-fields"><label class="searchbox"><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-search"></use></svg><input type="search" id="q" placeholder="Search the archive…" aria-label="Search the archive"></label><button id="filterToggle" class="subtle" aria-expanded="false" aria-controls="filterPanel" title="Show filters"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-filter"></use></svg> <span class="filter-label">Filters</span><span id="filterBadge" class="filter-badge"></span></button><button id="themeToggle" class="icon-button subtle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-sun"></use></svg></button><button id="helpButton" class="icon-button subtle" type="button" aria-label="Catalogue information" title="Catalogue information"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-info"></use></svg></button></div><span id="total" class="count" aria-live="polite"></span></div><div id="filterPanel" hidden><label class="facet">Documented language<select id="lang"><option value="">All languages</option><option value="it">IT · Italian</option><option value="fr">FR · French</option><option value="la">LAT · Latin</option><option value="de">DE · German</option><option value="en">EN · English</option><option value="es">ES · Spanish</option></select></label><label class="facet"><span>Publication period</span><span class="date-fields"><input type="number" id="fromYear" aria-label="From year" step="1" placeholder="From"><span>–</span><input type="number" id="toYear" aria-label="To year" step="1" placeholder="To"></span></label><label class="facet"><span>Place of printing</span><span class="select-wrap"><select id="city" aria-label="Place of printing"><option value="">All places</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label class="facet"><span>Work type</span><span class="select-wrap"><select id="geo" aria-label="Work type"><option value="">All work types</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label class="facet"><span>Repository</span><span class="select-wrap"><select id="repository" aria-label="Repository"><option value="">All repositories</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label class="facet"><span>Edition</span><span class="select-wrap"><select id="issueType" aria-label="Edition relationship"><option value="">All issues</option><option value="first">First issues</option><option value="reprint">Reprints</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label class="facet"><span>Attribution</span><span class="select-wrap"><select id="certainty" aria-label="Attribution"><option value="">All attributions</option><option value="catalogued">Catalogued</option><option value="provisional">Provisional</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><button id="reset" class="subtle reset-filters" type="button" aria-label="Reset search and filters" title="Reset search and filters"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-reset"></use></svg> Reset</button></div><div id="activeFilters" aria-label="Active filters"></div><section id="cataloguePanel" aria-label="Catalogue"><div class="index-toolbar"><span id="indexCount" class="index-count" aria-live="polite"></span><div class="index-tools"><label>Period <span class="select-wrap"><select id="century" aria-label="Filter by century"><option value="">All centuries</option><option value="1400s">1400s</option><option value="1500s">1500s</option><option value="1600s">1600s</option><option value="1700s">1700s</option><option value="1800s">1800s</option><option value="1900s">1900s</option><option value="undated">Undated</option></select><svg class="icon small" aria-hidden="true"><use href="#fluent-chevron-down"></use></svg></span></label><label class="index-group-switch" title="Switch between grouped records and individual copies"><input id="indexGrouped" type="checkbox" role="switch" aria-controls="indexGrid"><span class="index-switch-track" aria-hidden="true"></span><span>Group copies</span></label><label id="indexGroupLabel">Group by <span class="select-wrap"><select id="indexGroup" aria-label="Group catalogue results by"><option value="design">Work</option><option value="issue">Edition</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label>Sort <span class="select-wrap"><select id="indexSort" aria-label="Sort catalogue results"><option value="oldest">Oldest first</option><option value="atlas">Atlas number</option><option value="latest">Newest first</option><option value="title">Title</option><option value="place">Place of printing</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label>Per page <span class="select-wrap"><select id="indexPageSize" aria-label="Catalogue records per page"><option value="24">24</option><option value="50">50</option><option value="100">100</option><option value="250">250</option><option selected value="500">500</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label></div></div><div id="collectionTools">
+
+</g></svg></a><div id="view" aria-label="Vistes de l’Atles"><button id="galleryMode" aria-pressed="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-gallery"></use></svg>Catàleg</button><button id="treeMode" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-tree"></use></svg>Lineages</button><button id="timelineMode" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-history"></use></svg>Chronology</button><button id="constellationMode" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-tree"></use></svg>Constellation</button><button id="placesMode" aria-pressed="false"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-map"></use></svg>Mapa</button><a id="iiifMode" href="./georeferencia.html" title="Georeferenciació IIIF">IIIF</a></div><div class="filter-fields"><label class="searchbox"><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-search"></use></svg><input type="search" id="q" placeholder="Cerca…" aria-label="Cerca al catàleg"></label><button id="filterToggle" class="subtle" aria-expanded="false" aria-controls="filterPanel" aria-label="Filtres" title="Filtres"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-filter"></use></svg> <span id="filterBadge" class="filter-badge"></span></button><button id="themeToggle" class="icon-button subtle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-sun"></use></svg></button><button id="helpButton" class="icon-button subtle" type="button" aria-label="Catalogue information" title="Catalogue information"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-info"></use></svg></button></div><span id="total" class="count" aria-live="polite"></span></div><div id="filterPanel" hidden><label class="facet">Documented language<select id="lang"><option value="">All languages</option><option value="it">IT · Italian</option><option value="fr">FR · French</option><option value="la">LAT · Latin</option><option value="de">DE · German</option><option value="en">EN · English</option><option value="es">ES · Spanish</option></select></label><label class="facet"><span>Publication period</span><span class="date-fields"><input type="number" id="fromYear" aria-label="From year" step="1" placeholder="From"><span>–</span><input type="number" id="toYear" aria-label="To year" step="1" placeholder="To"></span></label><label class="facet"><span>Place of printing</span><span class="select-wrap"><select id="city" aria-label="Place of printing"><option value="">All places</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label class="facet"><span>Work type</span><span class="select-wrap"><select id="geo" aria-label="Work type"><option value="">All work types</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label class="facet"><span>Repository</span><span class="select-wrap"><select id="repository" aria-label="Repository"><option value="">All repositories</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label class="facet"><span>Edition</span><span class="select-wrap"><select id="issueType" aria-label="Edition relationship"><option value="">All issues</option><option value="first">First issues</option><option value="reprint">Reprints</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label class="facet"><span>Attribution</span><span class="select-wrap"><select id="certainty" aria-label="Attribution"><option value="">All attributions</option><option value="catalogued">Catalogued</option><option value="provisional">Provisional</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><button id="reset" class="subtle reset-filters" type="button" aria-label="Reset search and filters" title="Reset search and filters"><svg class="icon" aria-hidden="true" focusable="false"><use href="#fluent-reset"></use></svg> Reset</button></div><div id="activeFilters" aria-label="Active filters"></div><section id="cataloguePanel" aria-label="Catalogue"><div class="index-toolbar"><span id="indexCount" class="index-count" aria-live="polite"></span><div class="index-tools"><label>Period <span class="select-wrap"><select id="century" aria-label="Filter by century"><option value="">All centuries</option><option value="1400s">1400s</option><option value="1500s">1500s</option><option value="1600s">1600s</option><option value="1700s">1700s</option><option value="1800s">1800s</option><option value="1900s">1900s</option><option value="undated">Undated</option></select><svg class="icon small" aria-hidden="true"><use href="#fluent-chevron-down"></use></svg></span></label><label class="index-group-switch" title="Switch between grouped records and individual copies"><input id="indexGrouped" type="checkbox" role="switch" aria-controls="indexGrid"><span class="index-switch-track" aria-hidden="true"></span><span>Group copies</span></label><label id="indexGroupLabel">Group by <span class="select-wrap"><select id="indexGroup" aria-label="Group catalogue results by"><option value="design">Work</option><option value="issue">Edition</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label>Sort <span class="select-wrap"><select id="indexSort" aria-label="Sort catalogue results"><option value="oldest">Oldest first</option><option value="atlas">Atlas number</option><option value="latest">Newest first</option><option value="title">Title</option><option value="place">Place of printing</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label><label>Per page <span class="select-wrap"><select id="indexPageSize" aria-label="Catalogue records per page"><option value="24">24</option><option value="50">50</option><option value="100">100</option><option value="250">250</option><option selected value="500">500</option></select><svg class="icon small" aria-hidden="true" focusable="false"><use href="#fluent-chevron-down"></use></svg></span></label></div></div><div id="collectionTools">
 <label>Collection <select id="corpus"><option value="">All collections</option><option value="atlas">Atles de Barcelona</option><option value="base">Original archive</option></select></label>
 <label>Type <select id="typePicker" aria-label="Browse by work type"></select></label>
 <label>Text <select id="lecturaFiltre"><option value="">Tots</option><option value="read">Llegendes revisades</option><option value="available">Amb text</option><option value="todo">Sense text</option></select></label><label>Image <select id="quality"><option value="">All records</option><option selected>With images</option><option>ICGC</option><option value="AHCB">AHCB · scans and links</option><option value="LOC">Library of Congress</option><option>e-rara</option><option>Wikimedia Commons</option><option>Archive links only</option><option>Catalogue only</option></select></label>
@@ -2238,7 +2210,11 @@ a.querySelector('.zoom').disabled=!media[n.id];const zoomIndicator=create('span'
 }
 filters.forEach(id=>el(id).oninput=()=>{indexState.page=0;if(state.view==='tree'){state.closed=new Set(nodes.filter(n=>n.kind==='design'||n.kind==='issue').map(n=>n.id));if(el('q').value.trim())for(const n of filterMatches())for(const p of chain(n))state.closed.delete(p.id)}show()});
 el('reset').onclick=()=>{filters.forEach(id=>el(id).value='');indexState.page=0;show()};
-el('treeMode').onclick=()=>{state.view='tree';if(state.selected)for(const p of chain(byId.get(state.selected)))state.closed.delete(p.id);show()};el('galleryMode').onclick=()=>{if(state.view==='chronology'&&chrono.copy){const card=el('indexGrid').querySelector('[data-copies~="'+chrono.copy+'"]');if(card)return travel('return',[el('chronoStage')],()=>{state.view='gallery';show();el('indexGrid').querySelector('[data-copies~="'+chrono.copy+'"]')?.scrollIntoView({block:'nearest'})},()=>[el('indexGrid').querySelector('[data-copies~="'+chrono.copy+'"] .index-image')])}state.view='gallery';show()};el('constellationMode').onclick=()=>{state.view='constellation';show()};el('placesMode').onclick=()=>{state.view='places';show()};
+el('treeMode').onclick=()=>{state.view='tree';if(state.selected)for(const p of chain(byId.get(state.selected)))state.closed.delete(p.id);show()};el('galleryMode').onclick=()=>{
+ const previous=state.view==='chronology'?chrono.copy:null;
+ state.view='gallery';show();
+ if(previous)el('indexGrid').querySelector('[data-copies~="'+previous+'"]')?.scrollIntoView({block:'nearest'});
+};el('constellationMode').onclick=()=>{state.view='constellation';show()};el('placesMode').onclick=()=>{state.view='places';show()};
 el('expand').onclick=()=>{state.closed.clear();renderTree(state.matches)};
 el('collapse').onclick=()=>{state.closed=new Set(nodes.filter(n=>n.kind==='design'||n.kind==='issue').map(n=>n.id));renderTree(state.matches)};
 el('close').onclick=()=>el('viewer').close();
@@ -3170,7 +3146,7 @@ function updateChrono(animate=true){cancelGlide();
  el('openRecord').disabled=!n;el('prevDate').disabled=!dates.some(d=>d<year);el('nextDate').disabled=!dates.some(d=>d>year);el('playDates').disabled=dates.length<2;el('firstMap').disabled=!dates.length;
  el('mapStatusText').textContent=!n?'No map':registrationStatus(n.id);
  el('chronoNote').textContent=!dates.length?'No map copies match the current filters.':!n?'No documented print in '+year+'. Move to a marked year.':(mapTitle(n)+' · '+atlesCode(n)+(n.certainty==='provisional'?' · provisional attribution':'')+'. '+(reg[n.id]?.note||'No manual geographic registration is recorded.'));
- frameReady=drawChrono(animate);
+ drawChrono(animate);
 }
 function renderChronology(matched){const items=matched.sort((a,b)=>a.year-b.year||a.id.localeCompare(b.id)),signature=items.map(n=>n.id).join(',');if(signature!==chrono.signature){pauseDates();chrono.signature=signature;if(items.length&&(chrono.year===null||chrono.year<items[0].year||chrono.year>items.at(-1).year))chrono.year=items[0].year}if(chrono.frame&&!items.some(n=>n.id===chrono.frame.id)){stopMorph();chrono.frame=null;chrono.lastKey=null}chrono.items=items;
  const empty=el('chronoNoMap');
@@ -3188,7 +3164,7 @@ function stepDate(direction){
   }
  }
  const years=chronoDates(),next=direction>0?years.find(d=>d>chrono.year):years.filter(d=>d<chrono.year).at(-1);if(next===undefined)return false;chrono.year=next;updateChrono();return true}
-el('timelineMode').onclick=()=>{if(!el('recordDetail').hidden&&timelineMap(byId.get(detailState.id)))return enterTimeline(visiblePrint());state.view='chronology';show();window.scrollTo({top:0,behavior:'instant'})};
+el('timelineMode').onclick=()=>{if(!el('recordDetail').hidden&&timelineMap(byId.get(detailState.id)))return enterTimeline();state.view='chronology';show();window.scrollTo({top:0,behavior:'instant'})};
 el('yearPicker').onchange=()=>{pauseDates();chrono.year=Number(el('yearPicker').value);updateChrono()};
 let tickWidth=0;new ResizeObserver(entries=>{const width=entries[0].contentRect.width;if(width&&tickWidth!==width&&state.view==='chronology'&&!currentPair){tickWidth=width;updateChrono(false)}}).observe(el('timelineMarks'));
 el('timelineSpan').onchange=()=>{pauseDates();chrono.span=el('timelineSpan').value;updateChrono()};
@@ -3274,10 +3250,7 @@ function renderIndex(matched){
   const content=create('div','index-content'),sub=create('div','index-sub');
   const ref=create('small',null,atlesCode(id));ref.title=group==='copy'?'Copy ID':group==='issue'?'Edition ID':'Work ID';sub.append(ref);if(!media[n.id]){visual.classList.add('unpublished');if(institutions[n.id])visual.classList.add('linked')}
   content.append(create('div','index-title',title),tags(items),sub);
-  b.append(visual,content);b.onclick=()=>{
-   const opening=el('recordDetail').hidden;
-   travel(opening?'open':'swap',opening?cardPair(b):[img],()=>openRecordDetail(n.id,group==='issue'?items:matched.filter(x=>x.work_id===n.work_id)),()=>opening?detailPair():[el('recordDetailImage')])
-  };grid.append(b)
+  b.append(visual,content);b.onclick=()=>openRecordDetail(n.id,group==='issue'?items:matched.filter(x=>x.work_id===n.work_id));grid.append(b)
  }
  if(!el("recordDetail").hidden){const n=byId.get(detailState.id);if(!grid.querySelector('[data-copies~="'+n.id+'"]'))closePanel();else{detailState.related=matched.filter(x=>x.work_id===n.work_id&&(group!=="issue"||x.parent_id===n.parent_id));renderRecordDetail(n.id)}}syncSelection();if(!rows.length)grid.append(create('div','empty-panel','No records match these filters.'));
  el('indexPager').hidden=pages<=1;el('indexPage').textContent=(offset+1)+'–'+Math.min(offset+indexState.pageSize,rows.length)+' of '+rows.length;el('indexPrev').disabled=indexState.page===0;el('indexNext').disabled=indexState.page>=pages-1;
@@ -3299,13 +3272,13 @@ function renderRecordDetail(id){
  describeCopy(n,a);
  preparaFitxa(n); enllaçosIIIF(n);
  const list=el('relatedRecordList');list.replaceChildren();el('relatedBlock').hidden=detailState.related.length<=1;
- for(const x of detailState.related){const b=create('button','related-copy');b.type='button';b.setAttribute('aria-current',String(x.id===id));b.title=x.title;const img=create('img');img.src=cards.get(x.id).querySelector('img').src;img.alt='';b.append(img,create('span',null,x.year+' · '+atlesCode(x)));b.onclick=()=>travel('swap',[img],()=>renderRecordDetail(x.id),()=>[el('recordDetailImage')]);list.append(b)}
+ for(const x of detailState.related){const b=create('button','related-copy');b.type='button';b.setAttribute('aria-current',String(x.id===id));b.title=x.title;const img=create('img');img.src=cards.get(x.id).querySelector('img').src;img.alt='';b.append(img,create('span',null,x.year+' · '+atlesCode(x)));b.onclick=()=>renderRecordDetail(x.id);list.append(b)}
  el('detailChronology').hidden=!timelineMap(n);el('detailChronology').disabled=!reg[id]||!timelineMap(n);refreshDetail(n);
 }
 el('recordDetailZoom').onclick=()=>showScan(detailState.id);
 el('recordDetailClose').onclick=()=>closePanel(true);
 el('detailLineage').onclick=()=>{state.selected=detailState.id;for(const x of chain(byId.get(detailState.id)))state.closed.delete(x.id);closePanel();state.view='tree';show()};
-el('detailChronology').onclick=()=>enterTimeline(visiblePrint());
+el('detailChronology').onclick=()=>enterTimeline();
 el('detailConstellation').onclick=()=>{const n=byId.get(detailState.id);closePanel();state.view='constellation';graphFocus(n.work_id,false);show()};
 el('indexGrouped').onchange=()=>{
  indexState.grouped=el('indexGrouped').checked;
@@ -3496,65 +3469,16 @@ function tags(items){
  for(const key of ['city','lang','geo'])for(const v of new Set(items.map(n=>key==='lang'?language(n):cards.get(n.id).dataset[key==='geo'?'group':key])))if(v && !(key==='geo' && ['Ancient geography','Contemporary geography'].includes(v)))pill(key,v,key==='lang'?(v==='la'?'LAT':v.toUpperCase()):v,key==='geo'?(v==='City plans'?'azurite':'ochre'):pigments[v]);
  return box
 }
-// Capture the card and the print independently so the typography never stretches.
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let activeRoute,frameReady;
-function stopRoute(){
- if(!activeRoute)return;
- activeRoute.transition.skipTransition();activeRoute.clean();
-}
-reducedMotion.addEventListener?.('change',stopRoute);
-window.addEventListener('resize',stopRoute);
-function travel(route,source,change,destination){
- stopRoute();
- if(!source?.[0]?.getClientRects().length||reducedMotion.matches)return change();
- const initial=source[0].getBoundingClientRect();
- if(!document.startViewTransition){
-  change();
-  const target=destination()[0],r=target?.getBoundingClientRect();
-  if(r?.width&&r.height)target.animate?.([{transformOrigin:'0 0',transform:'translate('+(initial.x-r.x)+'px,'+(initial.y-r.y)+'px) scale('+initial.width/r.width+','+initial.height/r.height+')'},{transformOrigin:'0 0',transform:'none'}],{duration:335,easing:'cubic-bezier(.22,.76,.21,1)'});
-  return;
- }
- const root=document.documentElement;
- let marked=[];
- function clear(){for(const node of marked)node.style.removeProperty('view-transition-name');marked=[]}
- function mark(pair){
-  pair.forEach((node,i)=>{if(node){node.style.viewTransitionName=i?'record-card':'print-image';marked.push(node)}})
- }
- root.dataset.route=route;mark(source);
- const job={clean(){if(activeRoute===job){clear();delete root.dataset.route;activeRoute=null}}};
- activeRoute=job;
- job.transition=document.startViewTransition(async()=>{
-  if(activeRoute!==job)return;
-  clear();change();
-  const pair=destination(),img=pair[0];
-  mark(pair);
-  const ready=img===el('chronoStage')?frameReady:img?.decode?.();
-  if(ready)await Promise.race([ready.catch(()=>{}),new Promise(done=>setTimeout(done,300))]);
- });
- job.transition.ready.catch(()=>{});
- job.transition.finished.then(job.clean,job.clean);
-}
-function detailPair(){return [el('recordDetailImage'),el('recordDetail')]}
-function cardPair(card){return [card?.querySelector('.index-image img'),card]}
-function visiblePrint(){
- const area=el('recordDetail').getBoundingClientRect(),im=el('recordDetailImage'),r=im.getBoundingClientRect();
- if(Math.min(area.bottom,r.bottom,innerHeight)-Math.max(el('recordDetail').querySelector('.dialog-top').getBoundingClientRect().bottom,r.top,0)>r.height*.35)return im;
- const thumb=document.querySelector('.timeThumb'),t=thumb?.getBoundingClientRect();
- return t&&t.bottom>area.top&&t.top<area.bottom?thumb:document.querySelector('.index-card.selected .index-image');
-}
-function enterTimeline(source){
+function enterTimeline(){
  const n=byId.get(detailState.id);if(!timelineMap(n)||!reg[n.id])return;
- travel('study',[source],()=>{
-  closePanel();state.view='chronology';chrono.year=n.year;chrono.copy=n.id;
-  chrono.zoom=1;chrono.panX=chrono.panY=0;el('zoomMinus').disabled=true;el('zoomPlus').disabled=false;chrono.lastKey=null;chrono.frame=null;
-  show();window.scrollTo({top:0,behavior:'instant'});
- },()=>[el('chronoStage')]);
+ closePanel();state.view='chronology';chrono.year=n.year;chrono.copy=n.id;
+ chrono.zoom=1;chrono.panX=chrono.panY=0;el('zoomMinus').disabled=true;el('zoomPlus').disabled=false;chrono.lastKey=null;chrono.frame=null;
+ show();window.scrollTo({top:0,behavior:'instant'});
 }
 function returnToRecord(){
  if(!chrono.copy)return;
- pauseDates();const id=chrono.copy;
- travel('return',[el('chronoStage')],()=>openRecordDetail(id),()=>[el('recordDetailImage')]);
+ pauseDates();openRecordDetail(chrono.copy);
 }
 
 const reading=()=>document.body.classList.contains('reading');
@@ -3570,10 +3494,8 @@ function setReading(on){
 }
 function resizeSheet(){
  const on=!reading(),panel=el('recordDetail'),y=panel.scrollTop;
- travel(on?'study':'return',detailPair(),()=>{
-  setReading(on);if(!on)positionPanels();
-  panel.scrollTop=y;el('expandSheet').focus({preventScroll:true})
- },detailPair)
+ setReading(on);if(!on)positionPanels();
+ panel.scrollTop=y;el('expandSheet').focus({preventScroll:true});
 }
 el('expandSheet').onclick=resizeSheet;
 function describeCopy(n,a){
@@ -3622,17 +3544,13 @@ function positionPanels(){
  el('browse').style.setProperty('--available',Math.max(320,innerHeight-Math.max(0,el('browse').getBoundingClientRect().top)-12)+'px')
 }
 window.addEventListener('resize',positionPanels);
-function closePanel(focus=false){netejaCarta();
- if(focus){
-  const card=document.querySelector('.index-card.selected');
-  if(card)return travel('return',[visiblePrint(),el('recordDetail')],()=>collapseRecord(true),()=>cardPair(card));
- }
- collapseRecord(focus)
+function closePanel(focus=false){
+ netejaCarta();collapseRecord(focus);
 }
 function collapseRecord(focus){
  if(/^#\d{20}$/.test(location.hash))try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
  if(reading())setReading(false);
- const target=document.querySelector('.selected.index-card button');el('recordDetail').hidden=true;el('browse').classList.remove('split');syncSelection();
+ const target=document.querySelector('button.index-card.selected, .selected.index-card button');el('recordDetail').hidden=true;el('browse').classList.remove('split');syncSelection();
  if(focus&&target){target.focus({preventScroll:true});target.scrollIntoView({block:'nearest'})}
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.querySelector('dialog[open]')&&!el('recordDetail').hidden)(reading()?resizeSheet():closePanel(true))});
