@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
       img.src = r.image;
     };
     const url = new URL(r.image,location.href);
-    if (/\/iiif\/(2|3)\/.+\/full\/[^/]+\/0\/default\.jpg$/.test(url.pathname)) {
+    if (/\/iiif\/(2|3)\/.+\/full\/(?:full|max)\/0\/default\.jpg$/.test(url.pathname)) {
       const area = [left,top,width,height].map(Math.floor).join(',');
       const size = Math.min(960,Math.floor(width));
       url.pathname = url.pathname.replace(/\/full\/[^/]+\/0\//,'/'+area+'/'+size+',/0/');
