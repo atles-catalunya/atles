@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ca" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>Georeferenciació · Atles de Catalunya</title><link rel="stylesheet" href="./iiif/leaflet.css"><link rel="stylesheet" href="./iiif/georeferencia.css"><script>try{document.documentElement.dataset.theme=localStorage.getItem('barcelonaArchiveThemeWhite')==='dark'?'dark':'light'}catch{}</script></head>
+<body>
+<header><a class="brand" href="./">Atles de Catalunya</a><span class="nav-label">Georeferenciació</span><button id="theme" class="ghost" aria-label="Canvia de tema">◐</button></header>
+<main>
+<section class="overview"><div><h1>Georeferenciació</h1><div id="stats" class="subtle" aria-live="polite">Carregant el catàleg…</div></div><div class="actions"><a class="button" href="./iiif/collection.json" target="_blank">Col·lecció IIIF</a><a class="button" href="./iiif/locations.geojson" download>GeoJSON</a><a class="button" href="./iiif/revisio.csv" download>Revisió CSV</a></div></section>
+<section class="layout">
+<aside class="panel catalogue"><div class="filterbar"><input id="search" type="search" placeholder="Cerca pel títol, codi o indret" aria-label="Cerca al catàleg"><select id="filter" aria-label="Estat de la fitxa"><option value="">Totes les fitxes</option><option value="warp_draft">Georeferenciació provisional</option><option value="partial">Punts incomplets</option><option value="control_pending">Punts pendents</option><option value="located">Localització documentada</option><option value="location_pending">Localització pendent</option><option value="rights_review">Drets pendents</option><option value="scan_pending">Digitalització pendent</option></select><small id="count"></small></div><div id="results" role="list" aria-label="Fitxes"></div><div class="pagebar"><button id="prev">Enrere</button><span id="page"></span><button id="next">Següent</button></div></aside>
+<section class="record">
+<div class="panel recordhead"><div><div id="meta" class="subtle"></div><h2 id="title">Tria una fitxa</h2><div id="recordstate" class="subtle"></div></div><div id="links" class="actions"></div></div>
+<div class="twoview">
+<section class="panel workpanel"><div class="panelhead"><strong>Imatge original</strong><div class="actions"><label class="small">Zoom <input id="imageZoom" type="range" min="1" max="4" step=".25" value="1"></label><button id="maskMode">Límit del mapa</button></div></div>
+<div id="scanView" class="scan-view"><div id="scanMessage" class="empty">Tria una fitxa.</div><div id="sheetWrap" hidden><img id="scan" alt="Làmina original" draggable="false"><svg id="scanOverlay" aria-hidden="true"></svg></div></div>
+<div class="panelfoot"><span id="imageSource" class="subtle"></span><label class="button" title="Només per a la sessió local">Obre una còpia local<input id="localScan" type="file" accept="image/*" hidden></label></div></section>
+<section class="panel workpanel"><div class="panelhead"><strong>Mapa de referència</strong><select id="epoch" aria-label="Època del mapa"></select></div><div id="groundMap" aria-label="Mapa per seleccionar coordenades"></div><div class="panelfoot"><label class="small"><input type="checkbox" id="warp"> Superposició</label><label class="small">Opacitat <input id="opacity" type="range" min="0" max="100" value="65"></label><button id="fit">Centra els punts</button></div></section>
+</div>
+<section class="panel controls"><div class="panelhead"><div><strong id="editTitle">Punts de control</strong><div id="instruction" class="subtle">Tria una fitxa.</div></div><div class="actions"><button id="undo">Desfés</button><button id="reset">Restableix</button></div></div>
+<div class="pointentry"><input id="pointName" placeholder="Nom de l’indret" aria-label="Nom de l’indret"><input id="lng" type="number" step="any" min="-180" max="180" placeholder="Longitud" aria-label="Longitud"><input id="lat" type="number" step="any" min="-90" max="90" placeholder="Latitud" aria-label="Latitud"><button id="addPoint">Afegeix</button></div>
+<div id="points"></div><div class="panelfoot"><span id="quality" class="subtle" aria-live="polite"></span><div class="actions"><button id="exportDraft">Desa esborrany JSON</button><button id="exportAnnotation" class="primary">Exporta IIIF</button></div></div></section>
+</section></section>
+</main>
+<script src="./iiif/leaflet.js"></script><script src="./iiif/georeferencia.js"></script>
+</body></html>
