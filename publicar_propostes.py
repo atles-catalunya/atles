@@ -95,7 +95,77 @@ def publish(p):
  s=replace_emb(s,'map-database',db);s=replace_emb(s,'spatial-database',sp);m=re.search(r'const iiifIndex=(\{.*?\});',s);idx=json.loads(m[1]);idx[id].update(status=rec['statusCa'],count=len(rec['points']),geo=bool(rec['annotation']),locations=len(rec['navPlace']['features']));s=s[:m.start(1)]+dump(idx)+s[m.end(1):];(ROOT/'index.html').write_text(s)
  write(path,payload);write(base+'record.json',rec);cat=read('iiif/catalogue.json');cat['records']=[rec if x['id']==id else x for x in cat['records']];write('iiif/catalogue.json',cat);loc=read('iiif/locations.geojson');loc['features']=[x for x in loc['features'] if x['properties'].get('copy')!=id]+[feature(x['geometry']['coordinates'],{**x['properties'],'copy':id,'code':code,'title':rec['title'],'year':rec['year'],'url':rec['page'],'manifest':rec['manifest'],'status':rec['status']}) for x in rec['navPlace']['features']];write('iiif/locations.geojson',loc)
 
+import unicodedata
+
+def require(ok,reason):
+ if not ok:raise ValueError(reason)
+
+def additions(before,current,proposed):
+ # Only merge two append-only revisions. Never infer an edit or deletion.
+ require(all(isinstance(a,list) for a in (before,current,proposed)), 'Format de zones incorrecte')
+ require(current[:len(before)]==before and proposed[:len(before)]==before,'Conflicte de contorns: modificació o supressió')
+ merged=current.copy()
+ def identity(z):
+  return ' '.join(unicodedata.normalize('NFC',z['name']).casefold().split())
+ for z in proposed[len(before):]:
+  if z in merged:continue
+  for existing in merged:
+   require(identity(z)!=identity(existing) and not (z.get('qid') and z['qid']==existing.get('qid')) and z['points']!=existing['points'],'Conflicte de contorns: mateix edifici o geometria')
+  merged.append(z)
+ return merged
+
+def process(p):
+ code=p['code']
+ require(isinstance(code,str) and re.fullmatch('[0-9]{20}',code),'Codi incorrecte')
+ path='data/taller/'+code+'.json'
+ require((ROOT/path).is_file(),'Fitxa desconeguda')
+ payload=read(path)
+ r=payload['record']
+ require(payload['id']==p['id'] and r['code']==code and r['image']==p['image'],'Identitat incorrecta')
+ # Validate the original submission before attempting reconciliation.
+ baseline=copy.deepcopy(r)
+ for c in p['changes']:
+  if c['key'] in baseline or c['key']=='genealogy':baseline[c['key']]=c['before']
+ apply({'records':{p['id']:baseline}},p)
+ pending=[]
+ for c in p['changes']:
+  k=c['key'];now=r.get(k,[] if k=='genealogy' else None)
+  if c['after']==now:continue
+  if now!=c['before']:
+   require(k=='zones','Conflicte de camp: '+k)
+   merged=additions(c['before'],now,c['after'])
+   if merged==now:continue
+   c=dict(c,before=now,after=merged)
+  pending.append(c)
+ if not pending:return 'ja incorporada'
+ files=[ROOT/s for s in (path,'index.html','edificis.json','data/edificis-referencies.json','data/editorial.json','iiif/catalogue.json','iiif/collection.json','iiif/locations.geojson','assets/sources.js','assets/edificis.js','assets/lectures.js','assets/editorial.js')]
+ files.extend(ROOT/'iiif'/code/s for s in ('record.json','georeference.json','georeference-page.json','canvas.json','manifest.json','landmarks.json'))
+ snapshot={f:f.read_bytes() if f.exists() else None for f in files}
+ try:publish(dict(p,changes=pending))
+ except Exception:
+  for f,b in snapshot.items():
+   if b is None:f.unlink(missing_ok=True)
+   elif not f.exists() or f.read_bytes()!=b:f.write_bytes(b)
+  raise
+ return 'incorporada'
+
 def main():
- for f in sorted((ROOT/'propostes').glob('*.json')):
-  p=json.loads(f.read_text()); publish(p); dest=ROOT/'propostes/publicades'/f.name;assert not dest.exists(),'Nom de proposta duplicat';f.rename(dest);print('Publicada:',f.name)
+ inbox=ROOT/'propostes'
+ for f in sorted(inbox.glob('*.json')):
+  safe=re.sub('[^a-zA-Z0-9_.-]','_',f.name)
+  folder='publicades'
+  try:
+   result=process(json.loads(f.read_text(encoding='utf-8-sig')))
+  except (ValueError,TypeError,KeyError,IndexError,AttributeError,AssertionError,OverflowError) as exc:
+   folder='revisio'
+   result=re.sub(r'[^\w .·:à-ÿ/-]',' ',str(exc))[:200] or type(exc).__name__
+   print('::warning::Revisió pendent · '+safe+' · '+result)
+  dest=inbox/folder/f.name
+  dest.parent.mkdir(exist_ok=True)
+  i=0
+  while dest.exists():
+   i+=1;dest=dest.parent/(f.stem+'-'+str(i)+'.json')
+  f.rename(dest)
+  if folder=='revisio':dest.with_suffix('.txt').write_text(result+'\n')
+  print(safe,folder,result)
 if __name__=='__main__':main()
