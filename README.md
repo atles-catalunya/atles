@@ -1,6 +1,6 @@
 # Separació del catàleg i el Taller
 
-Aquesta distribució pública obre en mode clar per defecte i conserva la preferència de tema del visitant. Manté totes les fitxes, les imatges de les fonts, els mapes i les anotacions IIIF. El taller de georeferenciació s'ha traslladat al paquet Atles Taller 0.2. La seu pública ja no inclou els controls d'edició d'aquest taller. L'enllaç directe entre repositoris es podrà configurar quan es conegui l'URL definitiva del Taller.
+Aquesta distribució pública obre en mode clar per defecte i conserva la preferència de tema del visitant. Manté totes les fitxes, les imatges de les fonts, els mapes i les anotacions IIIF. El Taller 0.3 s'obre des d'«Edita» a la capçalera de cada fitxa. El botó transmet el codi de vint xifres i el Taller sol·licita només data/taller/CODI.json. Configura assets/taller-config.js amb l'URL HTTPS real del Taller (el valor provisional taller.atles.es requereix DNS). El Taller és un repositori independent. Les dades editorials de sortida del registre són a data/taller. El script validar_proposta.py permet revisar un JSON exportat sense alterar automàticament el catàleg.
 
 # Atles de Catalunya
 
