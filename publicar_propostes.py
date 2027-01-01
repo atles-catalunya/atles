@@ -22,6 +22,15 @@ def feature(pt,props):return {'type':'Feature','properties':props,'geometry':{'t
 def publish(p):
  code=p['code']; assert re.fullmatch(r'\d{20}',code),'Codi incorrecte'; path=f'data/taller/{code}.json'; payload=read(path); id=payload['id']; assert id==p['id']; r=payload['record']; keys={c['key'] for c in p['changes']}; old=copy.deepcopy(r)
  apply({'records':{id:r}},p)
+ if 'genealogy' in keys:
+  record_path=f'iiif/{code}/record.json'
+  record=read(record_path);record['genealogy']=r['genealogy'];record['editorial']=r['history']
+  write(record_path,record)
+  if keys=={'genealogy'}:
+   cat=read('iiif/catalogue.json')
+   item=next(x for x in cat['records'] if x['code']==code)
+   item.update(genealogy=r['genealogy'],editorial=r['history'])
+   write('iiif/catalogue.json',cat);write(path,payload);return
  if 'url' in keys: assert url(r['url']),'URL no admesa'
  for c in p['changes']: assert isinstance(c['source'],str) and len(c['source'])<=20000
  if 'corners' in keys and r['corners']:

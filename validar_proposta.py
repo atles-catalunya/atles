@@ -13,11 +13,29 @@ def apply(db,p):
  seen=set()
  for c in p['changes']:
   k=c['key'];v=c['after']
-  check(k in 'title year author kind provider url rights qid notes orig ca place role point zones corners'.split() and k not in seen,'Camp desconegut o repetit')
+  check(k in 'title year author kind provider url rights qid notes orig ca place role point zones corners genealogy'.split() and k not in seen,'Camp desconegut o repetit')
   seen.add(k)
   check(len(c['source'].strip())>=4,'Falta la font')
+  if k=='genealogy':r.setdefault(k,[])
   check(r[k]==c['before'],f"Conflicte {p['id']} · {k}")
-  if k=='point':check(v is None or geo(v),k)
+  if k=='genealogy':
+   check(isinstance(v,list),'Relacions incorrectes')
+   ids=set()
+   for e in v:
+    check(isinstance(e,dict) and set(e)==set('id peer here other peerImage peerSize mode note level'.split()),'Node incorrecte')
+    check(re.fullmatch('[a-f0-9-]{36}',e['id']) and e['id'] not in ids,'ID incorrecte')
+    ids.add(e['id'])
+    check(re.fullmatch('[0-9]{20}',e['peer']) and e['peer']!=r['code'],'Fitxa relacionada incorrecta')
+    check(e['mode'] in ('from','to','similar','common') and e['level'] in ('Possible','Probable','Documentada') and 4<=len(e['note'].strip())<=10000,'Cal justificar la relació')
+    other=json.loads((Path(__file__).parent/'data/taller'/(e['peer']+'.json')).read_text())['record']
+    check(other['code']==e['peer'],'Identificador incorrecte')
+    for rect,doc in [(e['here'],r),(e['other'],other)]:
+     if rect is None:continue
+     if doc is other:check(e['peerImage']==doc['image'] and e['peerSize']==doc['size'],'Ha canviat la imatge relacionada')
+     check(doc['size'] and isinstance(rect,list) and len(rect)==4 and all(type(n)==int for n in rect),'Fragment incorrecte')
+     x,y,w,h=rect
+     check(min(x,y)>=0 and min(w,h)>0 and x+w<=doc['size'][0] and y+h<=doc['size'][1],'Fragment fora de la imatge')
+  elif k=='point':check(v is None or geo(v),k)
   elif k=='corners':check(r['size'] and isinstance(v,list) and len(v) in (0,4) and all(map(geo,v)),k)
   elif k=='zones':
    check(r['size'] and isinstance(v,list),k)
