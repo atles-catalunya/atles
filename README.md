@@ -1,3 +1,7 @@
+# Separació del catàleg i el Taller
+
+Aquesta distribució pública obre en mode clar per defecte i conserva la preferència de tema del visitant. Manté totes les fitxes, les imatges de les fonts, els mapes i les anotacions IIIF. El taller de georeferenciació s'ha traslladat al paquet Atles Taller 0.2. La seu pública ja no inclou els controls d'edició d'aquest taller. L'enllaç directe entre repositoris es podrà configurar quan es conegui l'URL definitiva del Taller.
+
 # Atles de Catalunya
 
 Descomprimeix el paquet i copia tots els fitxers a la carpeta de publicació, al costat d’index.html. Aquest paquet conté tots els fitxers de la versió actual del web. Les 853 carpetes numèriques es troben dins de iiif/. Els recursos de disseny són a assets/ i les taules auxiliars a data/. Conserva una còpia del repositori anterior abans de substituir-lo. CNAME conté atles.es. Les imatges es carreguen des dels repositoris originals. Per obrir un registre directament, utilitza l’adreça amb coixinet i el codi de vint xifres. El fitxer 404.html redirigeix també les rutes numèriques.
@@ -22,7 +26,7 @@ Les icones de metadades són de Microsoft Fluent UI System Icons (llicència MIT
 
 El catàleg inclou les 29 edicions cartogràfiques del MUHBA, des del 150 aC fins al 2010. L'edició etiquetada 10 aC en el catàleg de capes del MUHBA es recupera del servei amb l'identificador 14ac. El desplegable Actualitat utilitza OpenStreetMap en línia, amb la seva atribució pròpia. L’última reconstrucció històrica és de 2010.
 
-Els SVG històrics es troben en ambdues paletes i també estan incorporats, comprimits, a index.html. El navegador els pot obrir sense demanar els fitxers externs; els fitxers carta/clar i carta/fosc serveixen de recurs alternatiu. Es conserven les antigues rutes carta/ANY.svg per compatibilitat amb pàgines en memòria cau.
+Els SVG històrics es troben en ambdues paletes, a carta/clar i carta/fosc. Es carreguen sota demanda. Es conserven les antigues rutes carta/ANY.svg per compatibilitat amb pàgines en memòria cau.
 
 S'indica l'orientació segons la làmina quan es pot observar la costa o la configuració urbana. Les altres fitxes parteixen del nord geogràfic. L'orientació es pot ajustar en qualsevol moment, i el marcador es desplaça amb el mapa. Per gravats del segle XVIII amb traçat anterior a la Ciutadella s'utilitza la reconstrucció de 1700. Entre 1700 i 1749, quan no hi ha una identificació específica, s'ofereix el mapa de 1700 com a referència ajustable: la data d'impressió pot ser posterior al paisatge que representa.
 
@@ -36,7 +40,7 @@ El catàleg complet és a `iiif/catalogue.json` i cada fitxa conserva les dades 
 
 La georeferenciació utilitza l'[extensió IIIF Georeference](https://iiif.io/api/extension/georef/), amb coordenades geogràfiques WGS84 (longitud, latitud) i coordenades de recurs (x, y). Les anotacions incompletes preserven els punts preexistents sense inventar-ne un tercer. Les dues primeres alineacions manuals, de les làmines 655 i 657, són provisionals, amb punts de control a edificis o espais identificables. Les localitzacions generals i escenes utilitzen [IIIF navPlace](https://iiif.io/api/extension/navplace/), no una deformació de la imatge. El punt de cobertura d'un plànol indica l'àmbit general, no el centre exacte ni la seva extensió.
 
-El taller `georeferencia.html` permet consultar les 853 fitxes, seleccionar parelles de punts entre imatge i mapa, delimitar una zona cartogràfica amb un polígon, previsualitzar una alineació afí provisional si hi ha com a mínim tres punts no col·lineals, i exportar anotacions IIIF o localitzacions navPlace. Els canvis es desen com a esborranys al navegador. Per publicar una revisió, cal revisar el JSON exportat i incorporar-lo al fitxer corresponent del repositori, sincronitzant les dades del catàleg, el manifest i l'anotació. Una imatge local que no té Canvas publicat només serveix per al treball provisional. No es publica ni es puja automàticament.
+El taller separat (Atles Taller 0.2, mòdul IIIF avançat) permet consultar les 853 fitxes, seleccionar parelles de punts entre imatge i mapa, delimitar una zona cartogràfica amb un polígon, previsualitzar una alineació afí provisional si hi ha com a mínim tres punts no col·lineals, i exportar anotacions IIIF o localitzacions navPlace. Els canvis es desen com a esborranys al navegador. Per publicar una revisió, cal revisar el JSON exportat i incorporar-lo al fitxer corresponent del repositori, sincronitzant les dades del catàleg, el manifest i l'anotació. Una imatge local que no té Canvas publicat només serveix per al treball provisional. No es publica ni es puja automàticament.
 
 `iiif/locations.geojson` és l'índex geogràfic de totes les localitzacions conegudes, incloses les aproximades. `iiif/revisio.csv` permet prioritzar les fitxes pendents. Els recursos IIIF tenen identificadors absoluts sota https://atles.es/iiif/ i es resolen en publicar el paquet al domini.
 
@@ -52,3 +56,4 @@ La capçalera mostra només la marca Atles i la navegació activa. El catàleg o
 El registre d'autoritats es conserva a edificis.json. Les relacions individuals són al camp landmarks de cada record.json i de iiif/catalogue.json; els punts publicats en Canvas verificats són anotacions IIIF tagging. Les coordenades geogràfiques, quan són conegudes, s'inclouen a iiif/landmarks.geojson. Les posicions de la làmina són xywh, amb dimensions exactes de Canvas i certesa pròpia. No es traslladen automàticament entre còpies ni s'assignen edificis per mera proximitat.
 Al catàleg, tria un edifici a Filtres o cerca'l pel nom. A la fitxa, prem el nom per consultar totes les referències. Els punts sobre la imatge són opcionals i només apareixen quan coincideix la digitalització. Les identificacions provisionals (marcadors discontinus) requereixen revisió. Un plànol georeferenciat no garanteix que cada edifici sigui visible.
 data/Edificis_revisio.csv conté les referències inicials; els registres sense identificació es marquen pendents, no absents. El registre també inclou edificis sense cap referència identificada encara.
+
