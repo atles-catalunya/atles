@@ -57,3 +57,11 @@ El registre d'autoritats es conserva a edificis.json. Les relacions individuals 
 Al catàleg, tria un edifici a Filtres o cerca'l pel nom. A la fitxa, prem el nom per consultar totes les referències. Els punts sobre la imatge són opcionals i només apareixen quan coincideix la digitalització. Les identificacions provisionals (marcadors discontinus) requereixen revisió. Un plànol georeferenciat no garanteix que cada edifici sigui visible.
 data/Edificis_revisio.csv conté les referències inicials; els registres sense identificació es marquen pendents, no absents. El registre també inclou edificis sense cap referència identificada encara.
 
+
+## Publicació editorial 0.5
+A Settings → Pages → Source, seleccioneu **GitHub Actions** (no Deploy from a branch).
+A Settings → Actions → General, permeteu els workflows i els permisos d'escriptura del token si la política de l'organització ho requereix.
+Pugeu els JSON exportats a `propostes/` i feu commit a main (o reviseu una pull request abans de fusionar-la).
+El workflow Publicar Atles valida i aplica totes les propostes pendents, fa un commit i desplega Pages. Les propostes originals queden a `propostes/publicades/`.
+Un conflicte atura tot el lot sense commit. Les fonts són obligatòries però la verificació històrica és humana.
+La tipologia editorial es mostra a la fitxa; la reclassificació de les famílies històriques i els CSV de revisió antics no es regenera automàticament.
