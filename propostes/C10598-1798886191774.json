@@ -1,0 +1,364 @@
+{
+  "format": "atles-1",
+  "id": "C10598",
+  "code": "30801918500004501001",
+  "image": "https://cartotecadigital.icgc.cat/iiif/2/catalunya:1804/full/full/0/default.jpg",
+  "author": "hendrik",
+  "date": "2027-01-02T10:36:31.774Z",
+  "changes": [
+    {
+      "key": "zones",
+      "before": [],
+      "after": [
+        {
+          "name": "Catedral de Barcelona",
+          "qid": "",
+          "city": "Barcelona",
+          "confidence": "Possible",
+          "evidence": "",
+          "points": [
+            [
+              2998,
+              3684
+            ],
+            [
+              2997,
+              3720
+            ],
+            [
+              3015,
+              3720
+            ],
+            [
+              3028,
+              3727
+            ],
+            [
+              3037,
+              3728
+            ],
+            [
+              3041,
+              3723
+            ],
+            [
+              3041,
+              3679
+            ]
+          ]
+        },
+        {
+          "name": "Sants Just i Pastor",
+          "qid": "",
+          "city": "Barcelona",
+          "confidence": "Possible",
+          "evidence": "",
+          "points": [
+            [
+              3018,
+              3807
+            ],
+            [
+              3018,
+              3819
+            ],
+            [
+              3038,
+              3818
+            ],
+            [
+              3038,
+              3807
+            ]
+          ]
+        },
+        {
+          "name": "Santa Maria del Pi",
+          "qid": "Q2293331",
+          "city": "Barcelona",
+          "confidence": "Possible",
+          "evidence": "",
+          "points": [
+            [
+              2857,
+              3684
+            ],
+            [
+              2856,
+              3713
+            ],
+            [
+              2859,
+              3714
+            ],
+            [
+              2860,
+              3716
+            ],
+            [
+              2862,
+              3718
+            ],
+            [
+              2865,
+              3718
+            ],
+            [
+              2868,
+              3717
+            ],
+            [
+              2869,
+              3713
+            ],
+            [
+              2872,
+              3714
+            ],
+            [
+              2873,
+              3684
+            ]
+          ]
+        },
+        {
+          "name": "Santa Maria del Mar",
+          "qid": "Q908802",
+          "city": "Barcelona",
+          "confidence": "Possible",
+          "evidence": "",
+          "points": [
+            [
+              3193,
+              3900
+            ],
+            [
+              3199,
+              3920
+            ],
+            [
+              3237,
+              3907
+            ],
+            [
+              3241,
+              3899
+            ],
+            [
+              3236,
+              3885
+            ]
+          ]
+        },
+        {
+          "name": "Sant Pere de les Puel·les",
+          "qid": "Q11693387",
+          "city": "Barcelona",
+          "confidence": "Possible",
+          "evidence": "",
+          "points": [
+            [
+              3361,
+              3519
+            ],
+            [
+              3362,
+              3534
+            ],
+            [
+              3373,
+              3534
+            ],
+            [
+              3376,
+              3528
+            ],
+            [
+              3380,
+              3527
+            ],
+            [
+              3394,
+              3526
+            ],
+            [
+              3394,
+              3517
+            ]
+          ]
+        },
+        {
+          "name": "Església de Betlem",
+          "qid": "Q4504596",
+          "city": "Barcelona",
+          "confidence": "Possible",
+          "evidence": "",
+          "points": [
+            [
+              2815,
+              3546
+            ],
+            [
+              2814,
+              3553
+            ],
+            [
+              2819,
+              3554
+            ],
+            [
+              2817,
+              3569
+            ],
+            [
+              2823,
+              3570
+            ],
+            [
+              2825,
+              3555
+            ],
+            [
+              2833,
+              3555
+            ],
+            [
+              2835,
+              3547
+            ],
+            [
+              2827,
+              3547
+            ],
+            [
+              2827,
+              3542
+            ],
+            [
+              2820,
+              3542
+            ],
+            [
+              2820,
+              3546
+            ]
+          ]
+        },
+        {
+          "name": "Drassanes Reials",
+          "qid": "Q263924",
+          "city": "Barcelona",
+          "confidence": "Possible",
+          "evidence": "",
+          "points": [
+            [
+              2600,
+              4040
+            ],
+            [
+              2587,
+              4045
+            ],
+            [
+              2582,
+              4048
+            ],
+            [
+              2593,
+              4082
+            ],
+            [
+              2605,
+              4119
+            ],
+            [
+              2587,
+              4128
+            ],
+            [
+              2591,
+              4150
+            ],
+            [
+              2749,
+              4110
+            ],
+            [
+              2719,
+              4077
+            ],
+            [
+              2703,
+              4074
+            ],
+            [
+              2709,
+              4014
+            ],
+            [
+              2630,
+              4028
+            ]
+          ]
+        },
+        {
+          "name": "Basílica de la Mercè",
+          "qid": "Q2037732",
+          "city": "Barcelona",
+          "confidence": "Possible",
+          "evidence": "",
+          "points": [
+            [
+              2932,
+              4006
+            ],
+            [
+              2930,
+              4009
+            ],
+            [
+              2931,
+              4019
+            ],
+            [
+              2935,
+              4022
+            ],
+            [
+              2955,
+              4018
+            ],
+            [
+              2952,
+              4001
+            ]
+          ]
+        }
+      ],
+      "source": "hendrik"
+    },
+    {
+      "key": "corners",
+      "before": [],
+      "after": [
+        [
+          2.0754702505349165,
+          41.39147304115248
+        ],
+        [
+          2.189352515037513,
+          41.476700181524684
+        ],
+        [
+          2.269097060621777,
+          41.416819117603794
+        ],
+        [
+          2.1552147961191803,
+          41.33151334981181
+        ]
+      ],
+      "source": "Ajust automàtic per similitud Web Mercator amb centres de contorns · Atles i Viquipèdia · 8 edificis · desviació RMS 24 m · punts agrupats · revisa l’escala · Catedral de Barcelona [2.176390, 41.383890], Sants Just i Pastor [2.178160, 41.382861], Santa Maria del Pi [2.173890, 41.382160], Santa Maria del Mar [2.181940, 41.383610], Sant Pere de les Puel·les [2.178760, 41.389660], Església de Betlem [2.171250, 41.383090], Drassanes Reials [2.176369, 41.375028], Basílica de la Mercè [2.179550, 41.379390]"
+    }
+  ]
+}
