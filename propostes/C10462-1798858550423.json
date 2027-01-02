@@ -1,0 +1,33 @@
+{
+  "format": "atles-1",
+  "id": "C10462",
+  "code": "30801918000005601001",
+  "image": "https://cartotecadigital.icgc.cat/iiif/2/catalunya:4765/full/full/0/default.jpg",
+  "author": "Hendrik",
+  "date": "2027-01-02T02:55:50.423Z",
+  "changes": [
+    {
+      "key": "corners",
+      "before": [],
+      "after": [
+        [
+          2.152296239861671,
+          41.37755412587164
+        ],
+        [
+          2.1754653882304535,
+          41.399716781135034
+        ],
+        [
+          2.195605636914411,
+          41.38786669082882
+        ],
+        [
+          2.1724364885456686,
+          41.36569999584835
+        ]
+      ],
+      "source": "Ajust per similitud amb centres de contorns · Atles i Viquipèdia · 4 punts · desviació RMS 11 m · Catedral de Barcelona [2.176390, 41.383890], Sants Just i Pastor [2.178160, 41.382861], Santa Maria del Pi [2.173890, 41.382160], Santa Maria del Mar [2.181940, 41.383610]"
+    }
+  ]
+}
