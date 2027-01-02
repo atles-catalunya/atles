@@ -1,0 +1,22 @@
+{
+  "format": "atles-1",
+  "id": "C10568",
+  "code": "30801900000029001001",
+  "image": "https://cartotecadigital.icgc.cat/iiif/2/vistes:2050/full/full/0/default.jpg",
+  "author": "hendrik",
+  "date": "2027-01-02T01:21:50.734Z",
+  "changes": [
+    {
+      "key": "point",
+      "before": [
+        2.176,
+        41.383
+      ],
+      "after": [
+        2.205591201782227,
+        41.366051690234414
+      ],
+      "source": "el mar"
+    }
+  ]
+}
