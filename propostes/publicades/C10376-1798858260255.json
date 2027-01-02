@@ -1,0 +1,33 @@
+{
+  "format": "atles-1",
+  "id": "C10376",
+  "code": "30801918000001701001",
+  "image": "https://cartotecadigital.icgc.cat/iiif/2/atles:1472/full/full/0/default.jpg",
+  "author": "hendrik",
+  "date": "2027-01-02T02:51:00.255Z",
+  "changes": [
+    {
+      "key": "corners",
+      "before": [],
+      "after": [
+        [
+          2.1265483572055826,
+          41.37185366286924
+        ],
+        [
+          2.1811988124517216,
+          41.412483555339925
+        ],
+        [
+          2.222104606554307,
+          41.38151960131297
+        ],
+        [
+          2.1674541513081684,
+          41.34087035607765
+        ]
+      ],
+      "source": "Ajust per similitud amb centres de contorns · Atles i Viquipèdia · 3 punts · desviació RMS 4 m · Santa Maria del Mar [2.181940, 41.383610], Catedral de Barcelona [2.176390, 41.383890], Santa Maria del Pi [2.173890, 41.382160]"
+    }
+  ]
+}

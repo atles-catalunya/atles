@@ -1,0 +1,47 @@
+{
+  "format": "atles-1",
+  "id": "C10540",
+  "code": "30801900000027401001",
+  "image": "https://cartotecadigital.icgc.cat/iiif/2/vistes:1183/full/full/0/default.jpg",
+  "author": "hendrik",
+  "date": "2027-01-02T03:00:54.935Z",
+  "changes": [
+    {
+      "key": "role",
+      "before": "subject",
+      "after": "viewpoint",
+      "source": "Interpretació de la làmina · Direcció 175.5° · Obertura 85.9°"
+    },
+    {
+      "key": "point",
+      "before": [
+        2.176,
+        41.383
+      ],
+      "after": [
+        2.173726558685303,
+        41.38196868203432
+      ],
+      "source": "Interpretació de la làmina · Direcció 175.5° · Obertura 85.9°"
+    },
+    {
+      "key": "view",
+      "before": [],
+      "after": [
+        [
+          2.173726558685303,
+          41.38196868203432
+        ],
+        [
+          2.185935974121094,
+          41.37355609052061
+        ],
+        [
+          2.15658187866211,
+          41.36576228063668
+        ]
+      ],
+      "source": "Interpretació de la làmina · Direcció 175.5° · Obertura 85.9°"
+    }
+  ]
+}

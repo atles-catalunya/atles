@@ -1,1 +1,18 @@
-GitHub Pages: main / (root). Domini: atles.es. El botó Edita obre https://taller.atles.es/?record=CODI.
+Atles 0.6 · Catàleg públic
+Base de GitHub · atles-catalunya/atles · 5df7197919c1635b880d2f7972b61a5f6f24a2de
+
+1. Actualitza el repositori amb GitHub Desktop. Crea una branca per a la versió 0.6. Si s’han incorporat propostes després de la revisió indicada, integra-les abans de publicar. El paquet és una instantània completa.
+2. Descomprimeix el ZIP fora del repositori. Copia el contingut a l’arrel del clon, incloent .github/workflows/publicar.yml i .nojekyll. Conserva .git i els canvis més recents. En un Mac, Cmd + Maj + punt mostra els fitxers ocults.
+3. Prova el catàleg a l’arrel d’un servidor HTTP. Des del clon executa python3 -m http.server 8000 --bind 127.0.0.1 i obre http://127.0.0.1:8000/. L’entorn local hereta la revisió privada de les imatges. Al domini públic només s’activen les imatges autoritzades segons la configuració del catàleg.
+4. Revisa els canvis, fes commit i publica la branca. Fusiona-la a main. El flux Publicar Atles valida propostes, reconstrueix els índexs i prepara la publicació. Mantén GitHub Actions com a origen de Pages i el CNAME atles.es. Comprova la finalització del flux abans d’actualitzar el Taller.
+5. Prova /edifici/santa-maria-mar/ i /exemplar/30801915500000101001/. Obre Temps, prova l’any 1750 i torna a la fitxa. Edita obre l’altre domini amb el codi de la mateixa còpia.
+
+Manteniment
+
+Després d’una edició manual de les dades, executa python3 reindex.py. Conserva data/identitats.json en el control de versions. Els UUID són estables mentre es conservin les claus d’origen. Si canvia el número extern, conserva també l’adreça anterior com a àlies. Les fitxes de persones s’agrupen pel nom normalitzat i necessiten revisió d’homònims i variants. El fitxer data/revisio-codis.json conté els codis geogràfics per revisar. No s’ha reassignat el número d’Arragonia et Catalonia.
+
+Les pàgines d’edificis utilitzen les identificacions existents. Les dates d’aparició indiquen la primera imatge datada del conjunt. La cronologia arquitectònica comença amb una fita documentada de Santa Maria del Mar, enllaçada a https://patrimoni.gencat.cat/ca/coleccio/santa-maria-del-mar. Es poden afegir altres fites amb date, label i source a phases de cada edifici.
+
+Els llocs de conservació són els indicats al catàleg o inferits del nom de la institució amb la font a holdingSource. No indiquen necessàriament l’adreça física actual. Les escenes sense ubicació no generen punts ficticis. El mapa prioritza els tipus documentals segons l’escala i els punts visibles. Les peces sense punts suficients es consulten al visor. Els ajustos provisionals de punts interiors són afins; els de quatre cantonades utilitzen una transformació projectiva. El mapa històric indica l’any de la base a l’atribució. La ubicació del navegador només s’utilitza quan es prem A prop meu.
+
+Per desfer una publicació, reverteix el commit de la versió i el commit automàtic associat si escau. Conserva i reconcilia les propostes posteriors.

@@ -20,6 +20,7 @@ jobs:
       - name: Validar i incorporar propostes
         run: |
           python3 publicar_propostes.py
+          python3 reindex.py
           git config user.name 'Atles editorial'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A

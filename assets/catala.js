@@ -394,6 +394,7 @@ const lex={
  "Fine adjustment between the two prints": "Ajust fi entre els dos gravats",
  "Catalogue records per page": "Fitxes per pàgina"
 };
+Object.assign(lex,{'Undated':'Sense data','city-facing slopes':'vessant de la ciutat','Mediterranean':'Mediterrània','off the old harbour':'davant del port antic','Barcelona plain':'Pla de Barcelona','inland approach':'accés per terra','inner basin':'dàrsena interior','Lower Montjuïc':'Part baixa de Montjuïc','Miramar side':'costat de Miramar','Eastern defences':'Defenses orientals','La Ribera and Ciutadella':'la Ribera i la Ciutadella','historic centre':'centre històric','former customs house':'antiga duana','former fortress grounds':'recinte de l’antiga fortalesa','Cathedral':'Catedral','cloister':'claustre','Old harbour mole':'Moll del port antic','Torre del Rellotge area':'entorn de la Torre del Rellotge','Inquisition site':'seu de la Inquisició','Caputxins gardens':'jardins dels Caputxins','harbour quay':'moll del port','Switch between grouped records and individual copies':'Agrupa o separa els exemplars'});
 const localize=x=>{
  let t=x.trim();if(!t)return x;
  if(lex[t])return x.replace(t,lex[t]);
@@ -409,6 +410,7 @@ const localize=x=>{
  .replace(/Approximate alignment using the printed Barcelona and Tarragona marks\./g,'Alineació aproximada a partir de les marques de Barcelona i Tarragona.')
  .replace(/Barcelona and Tortosa are marked\.[^.]+\./g,'S’hi indiquen Barcelona i Tortosa. S’utilitza la meitat del vector entre totes dues ciutats per estimar l’escala fins a Tarragona.')
  .replace(/No documented print in (\d+)\. Move to a marked year\./,'No hi ha cap gravat documentat de l’any $1. Tria un any marcat.');
+ r=r.replace(/^(Filtra per |Treu )(Printed in|Work type|Image filter|date|Language) (.*)$/,(_,a,b,c)=>a+({'Printed in':'lloc d’impressió','Work type':'tipus','Image filter':'imatge',date:'data',Language:'llengua'})[b]+' · '+(lex[c]||c)).replace(/, Date unknown,/,', sense data,');
  return x.replace(t,r)
 };
 function catText(node){

@@ -22,11 +22,20 @@ def feature(pt,props):return {'type':'Feature','properties':props,'geometry':{'t
 def publish(p):
  code=p['code']; assert re.fullmatch(r'\d{20}',code),'Codi incorrecte'; path=f'data/taller/{code}.json'; payload=read(path); id=payload['id']; assert id==p['id']; r=payload['record']; keys={c['key'] for c in p['changes']}; old=copy.deepcopy(r)
  apply({'records':{id:r}},p)
+ if 'genealogy' in keys:
+  record_path=f'iiif/{code}/record.json'
+  record=read(record_path);record['genealogy']=r['genealogy'];record['editorial']=r['history']
+  write(record_path,record)
+  if keys=={'genealogy'}:
+   cat=read('iiif/catalogue.json')
+   item=next(x for x in cat['records'] if x['code']==code)
+   item.update(genealogy=r['genealogy'],editorial=r['history'])
+   write('iiif/catalogue.json',cat);write(path,payload);return
  if 'url' in keys: assert url(r['url']),'URL no admesa'
  for c in p['changes']: assert isinstance(c['source'],str) and len(c['source'])<=20000
  if 'corners' in keys and r['corners']:
   pts=r['corners']; cross=[(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]) for a,b,c in zip(pts,pts[1:]+pts[:1],pts[2:]+pts[:2])];assert all(x>0 for x in cross) or all(x<0 for x in cross),'Quadrilàter no convex'
- src={c['key']:c['source'] for c in p['changes']}; base=f'iiif/{code}/'; rec=read(base+'record.json'); uri=rec['uri']; rec['editorial']=r.get('history',[]); rec['qid']=r['qid']; rec['notes']=r['notes']; rec['author']=r['author']; rec['transcription']={'original':r['orig'],'ca':r['ca']}
+ src={c['key']:c['source'] for c in p['changes']}; base=f'iiif/{code}/'; rec=read(base+'record.json'); uri=rec['uri']; rec.update({k:r[k] for k in ('event','drawing','plate','impression','digitised','reviewState','regions','holdingCity','identity') if k in r}); rec['editorial']=r.get('history',[]); rec['qid']=r['qid']; rec['notes']=r['notes']; rec['author']=r['author']; rec['transcription']={'original':r['orig'],'ca':r['ca']}
  s=(ROOT/'index.html').read_text(); _,db=embedded(s,'map-database'); n=next(n for n in db['nodes'] if n['id']==id); _,sp=embedded(s,'spatial-database'); scene=next((x for x in sp['depictions'] if x['copy']==id),None)
  for k,target in [('title','title'),('provider','provider'),('url','source'),('rights','rights'),('kind','typeCa')]:
   if k in keys:rec[target]=r[k]
@@ -35,9 +44,15 @@ def publish(p):
   years=re.findall(r'(?<!\d)\d{4}(?!\d)',r['year']); y=int(years[0]) if years else None; n.update(year=y,endYear=int(years[-1]) if years else None,dateLabel=r['year']);rec['year']=y;rec['dateLabel']=r['year']
  if 'author' in keys:n['author']=r['author']
  if 'kind' in keys:n['editorialKind']=r['kind']
- if keys & {'point','place','role'}:
+ if keys & {'point','place','role','view'}:
   if not scene:scene={'id':'scene-'+id,'copy':id,'locations':[],'type':n.get('medium','Print'),'setting':'','basis':'Revisió editorial','description':''};sp['depictions'].append(scene)
   scene.update(label=r['place'],locations=[{'lat':r['point'][1],'lng':r['point'][0],'role':r['role'],'source':src.get('point',src.get('place',src.get('role','')))}] if r['point'] else [],basis='Revisió editorial'); rec['navPlace']={'id':uri+'/navplace','type':'FeatureCollection','features':[feature(r['point'],{'label':r['place'],'role':r['role'],'certainty':'editorial','source':scene['locations'][0]['source']})] if r['point'] else []}
+  rec['view']=scene['view']=r.get('view',[])
+  if rec['view']:
+   prop=rec['navPlace']['features'][0]['properties']
+   prop['view']=rec['view']
+   prop['viewSource']=src.get('view',next((c['source'] for p0 in reversed(r.get('history',[])) for c in p0['changes'] if c['key']=='view'),''))
+   if not prop['source']:prop['source']=scene['locations'][0]['source']=prop['viewSource']
  if scene:
   if 'title' in keys:scene['title']=r['title']
   if 'year' in keys:scene['year']=rec['year']
@@ -55,7 +70,7 @@ def publish(p):
   assert canvas and manifest and canvas['image']==r['image'] and [canvas['width'],canvas['height']]==r['size'],'Digitalització IIIF no coincident'
   refs=[x for x in refs if not x.get('region')]; items=[]
   for i,z in enumerate(r['zones']):
-   name=z['name']; q=z['qid']; lid=next((k for k,v in ed['landmarks'].items() if v['name'].casefold()==name.casefold()),None) or (q or 'ed-'+hashlib.sha256(name.casefold().encode()).hexdigest()[:16]); ed['landmarks'].setdefault(lid,{'name':name,'aliases':[name],'category':'edifici','coordinates':None,'count':0}); pts=z['points']; xs,ys=zip(*pts); w,h=r['size']; region={'xywh':[min(xs),min(ys),max(xs)-min(xs),max(ys)-min(ys)],'polygon':pts,'canvas':uri+'/canvas.json','image':r['image'],'width':w,'height':h,'confidence':z.get('confidence','revisió editorial')};refs.append({'landmark':lid,'role':'representació','confidence':region['confidence'],'evidence':src['zones'],'source':src['zones'] if url(src['zones']) else '', 'region':region}); svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><polygon points="'+ ' '.join(f'{x},{y}' for x,y in pts)+'"/></svg>';items.append({'id':uri+f'/landmarks.json#{i}','type':'Annotation','motivation':'tagging','body':{'type':'TextualBody','value':name,'language':'ca'},'target':{'type':'SpecificResource','source':uri+'/canvas.json','selector':{'type':'SvgSelector','value':svg}}})
+   name=z['name']; q=z['qid']; lid=next((k for k,v in ed['landmarks'].items() if v['name'].casefold()==name.casefold()),None) or (q or 'ed-'+hashlib.sha256(name.casefold().encode()).hexdigest()[:16]); ed['landmarks'].setdefault(lid,{'name':name,'aliases':[name],'category':'edifici','coordinates':None,'count':0}); pts=z['points']; xs,ys=zip(*pts); w,h=r['size']; region={'xywh':[min(xs),min(ys),max(xs)-min(xs),max(ys)-min(ys)],'polygon':pts,'canvas':uri+'/canvas.json','image':r['image'],'width':w,'height':h,'confidence':z.get('confidence','revisió editorial')};refs.append({'landmark':lid,'role':'representació','confidence':region['confidence'],'evidence':z.get('evidence') or src['zones'],'source':src['zones'] if url(src['zones']) else '', 'region':region}); svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><polygon points="'+ ' '.join(f'{x},{y}' for x,y in pts)+'"/></svg>';items.append({'id':uri+f'/landmarks.json#{i}','type':'Annotation','motivation':'tagging','body':{'type':'TextualBody','value':name,'language':'ca'},'target':{'type':'SpecificResource','source':uri+'/canvas.json','selector':{'type':'SvgSelector','value':svg}}})
   page={'@context':'http://iiif.io/api/presentation/3/context.json','id':uri+'/landmarks.json','type':'AnnotationPage','items':items};write(base+'landmarks.json',page); manifest['items'][0]['annotations']=[x for x in manifest['items'][0].get('annotations',[]) if x['id']!=page['id']]+[page];ed['records'][id]=refs;rec['landmarks']=refs; r['legacy']=[]
  if 'corners' in keys:
   assert canvas and manifest and canvas['image']==r['image'] and [canvas['width'],canvas['height']]==r['size'],'Digitalització IIIF no coincident'; w,h=r['size'];rec['points']=[{'pixel':xy,'coordinates':pt,'source':src['corners'],'certainty':'editorial'} for xy,pt in zip([[0,0],[w,0],[w,h],[0,h]],r['corners'])];rec['annotation']=uri+'/georeference.json' if r['corners'] else None;rec['status']='georeferenced' if r['corners'] else 'located';rec['statusCa']='Ajust editorial de quatre punts' if r['corners'] else 'Sense ajust editorial';
@@ -69,7 +84,7 @@ def publish(p):
   manifest['items'][0]['annotations']=pages
  if manifest:
   if 'title' in keys:manifest['label']=label(r['title']);manifest['items'][0]['label']=label(r['title'])
-  if keys & {'point','place','role'}:manifest['navPlace']=rec['navPlace']
+  if keys & {'point','place','role','view'}:manifest['navPlace']=rec['navPlace']
   if 'rights' in keys:
    if r['rights'] and url(r['rights']):manifest['rights']=r['rights']
    else:manifest.pop('rights',None)
@@ -86,7 +101,77 @@ def publish(p):
  s=replace_emb(s,'map-database',db);s=replace_emb(s,'spatial-database',sp);m=re.search(r'const iiifIndex=(\{.*?\});',s);idx=json.loads(m[1]);idx[id].update(status=rec['statusCa'],count=len(rec['points']),geo=bool(rec['annotation']),locations=len(rec['navPlace']['features']));s=s[:m.start(1)]+dump(idx)+s[m.end(1):];(ROOT/'index.html').write_text(s)
  write(path,payload);write(base+'record.json',rec);cat=read('iiif/catalogue.json');cat['records']=[rec if x['id']==id else x for x in cat['records']];write('iiif/catalogue.json',cat);loc=read('iiif/locations.geojson');loc['features']=[x for x in loc['features'] if x['properties'].get('copy')!=id]+[feature(x['geometry']['coordinates'],{**x['properties'],'copy':id,'code':code,'title':rec['title'],'year':rec['year'],'url':rec['page'],'manifest':rec['manifest'],'status':rec['status']}) for x in rec['navPlace']['features']];write('iiif/locations.geojson',loc)
 
+import unicodedata
+
+def require(ok,reason):
+ if not ok:raise ValueError(reason)
+
+def additions(before,current,proposed):
+ # Only merge two append-only revisions. Never infer an edit or deletion.
+ require(all(isinstance(a,list) for a in (before,current,proposed)), 'Format de zones incorrecte')
+ require(current[:len(before)]==before and proposed[:len(before)]==before,'Conflicte de contorns: modificació o supressió')
+ merged=current.copy()
+ def identity(z):
+  return ' '.join(unicodedata.normalize('NFC',z['name']).casefold().split())
+ for z in proposed[len(before):]:
+  if z in merged:continue
+  for existing in merged:
+   require(identity(z)!=identity(existing) and not (z.get('qid') and z['qid']==existing.get('qid')) and z['points']!=existing['points'],'Conflicte de contorns: mateix edifici o geometria')
+  merged.append(z)
+ return merged
+
+def process(p):
+ code=p['code']
+ require(isinstance(code,str) and re.fullmatch('[0-9]{20}',code),'Codi incorrecte')
+ path='data/taller/'+code+'.json'
+ require((ROOT/path).is_file(),'Fitxa desconeguda')
+ payload=read(path)
+ r=payload['record']
+ require(payload['id']==p['id'] and r['code']==code and r['image']==p['image'],'Identitat incorrecta')
+ # Validate the original submission before attempting reconciliation.
+ baseline=copy.deepcopy(r)
+ for c in p['changes']:
+  if c['key'] in baseline or c['key'] in ('genealogy','view'):baseline[c['key']]=c['before']
+ apply({'records':{p['id']:baseline}},p)
+ pending=[]
+ for c in p['changes']:
+  k=c['key'];now=r.get(k,[] if k in ('genealogy','view') else None)
+  if c['after']==now:continue
+  if now!=c['before']:
+   require(k=='zones','Conflicte de camp: '+k)
+   merged=additions(c['before'],now,c['after'])
+   if merged==now:continue
+   c=dict(c,before=now,after=merged)
+  pending.append(c)
+ if not pending:return 'ja incorporada'
+ files=[ROOT/s for s in (path,'index.html','edificis.json','data/edificis-referencies.json','data/editorial.json','iiif/catalogue.json','iiif/collection.json','iiif/locations.geojson','assets/sources.js','assets/edificis.js','assets/lectures.js','assets/editorial.js')]
+ files.extend(ROOT/'iiif'/code/s for s in ('record.json','georeference.json','georeference-page.json','canvas.json','manifest.json','landmarks.json'))
+ snapshot={f:f.read_bytes() if f.exists() else None for f in files}
+ try:publish(dict(p,changes=pending))
+ except Exception:
+  for f,b in snapshot.items():
+   if b is None:f.unlink(missing_ok=True)
+   elif not f.exists() or f.read_bytes()!=b:f.write_bytes(b)
+  raise
+ return 'incorporada'
+
 def main():
- for f in sorted((ROOT/'propostes').glob('*.json')):
-  p=json.loads(f.read_text()); publish(p); dest=ROOT/'propostes/publicades'/f.name;assert not dest.exists(),'Nom de proposta duplicat';f.rename(dest);print('Publicada:',f.name)
+ inbox=ROOT/'propostes'
+ for f in sorted(inbox.glob('*.json')):
+  safe=re.sub('[^a-zA-Z0-9_.-]','_',f.name)
+  folder='publicades'
+  try:
+   result=process(json.loads(f.read_text(encoding='utf-8-sig')))
+  except (ValueError,TypeError,KeyError,IndexError,AttributeError,AssertionError,OverflowError) as exc:
+   folder='revisio'
+   result=re.sub(r'[^\w .·:à-ÿ/-]',' ',str(exc))[:200] or type(exc).__name__
+   print('::warning::Revisió pendent · '+safe+' · '+result)
+  dest=inbox/folder/f.name
+  dest.parent.mkdir(exist_ok=True)
+  i=0
+  while dest.exists():
+   i+=1;dest=dest.parent/(f.stem+'-'+str(i)+'.json')
+  f.rename(dest)
+  if folder=='revisio':dest.with_suffix('.txt').write_text(result+'\n')
+  print(safe,folder,result)
 if __name__=='__main__':main()
