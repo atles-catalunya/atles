@@ -13,11 +13,16 @@ def apply(db,p):
  seen=set()
  for c in p['changes']:
   k=c['key'];v=c['after']
+<<<<<<< HEAD
   check(k in 'title year author kind provider url rights qid notes orig ca place role point zones corners genealogy view event drawing plate impression digitised reviewState regions holdingCity'.split() and k not in seen,'Camp desconegut o repetit')
+=======
+  check(k in 'title year author kind provider url rights qid notes orig ca place role point zones corners genealogy view'.split() and k not in seen,'Camp desconegut o repetit')
+>>>>>>> d08a484337169265034570670ed98f8c6cfe1beb
   seen.add(k)
   check(len(c['source'].strip())>=4,'Falta la font')
   if k in ('genealogy','view'):r.setdefault(k,[])
   check(r[k]==c['before'],f"Conflicte {p['id']} · {k}")
+<<<<<<< HEAD
   if k in ('event','drawing','plate','impression','digitised'):
    check(isinstance(v,str) and (not v or re.fullmatch(r'(?:c\. ?)?[0-9]{4}(?:[-–][0-9]{4})?',v)), 'Any o interval incorrecte')
   elif k=='reviewState':
@@ -30,6 +35,9 @@ def apply(db,p):
     check(set(item)=={'a','b','lang','text','ca'} and all(isinstance(item[x],str) for x in ['lang','text','ca']) and item['lang'].strip() and item['text'].strip(),k)
     check(all(pair(item[x]) and all(0<=a<=b for a,b in zip(item[x],r['size'])) for x in ['a','b']) and all(i!=j for i,j in zip(item['a'],item['b'])),k)
   elif k=='genealogy':
+=======
+  if k=='genealogy':
+>>>>>>> d08a484337169265034570670ed98f8c6cfe1beb
    check(isinstance(v,list),'Relacions incorrectes')
    ids=set()
    for e in v:
