@@ -44,9 +44,15 @@ def publish(p):
   years=re.findall(r'(?<!\d)\d{4}(?!\d)',r['year']); y=int(years[0]) if years else None; n.update(year=y,endYear=int(years[-1]) if years else None,dateLabel=r['year']);rec['year']=y;rec['dateLabel']=r['year']
  if 'author' in keys:n['author']=r['author']
  if 'kind' in keys:n['editorialKind']=r['kind']
- if keys & {'point','place','role'}:
+ if keys & {'point','place','role','view'}:
   if not scene:scene={'id':'scene-'+id,'copy':id,'locations':[],'type':n.get('medium','Print'),'setting':'','basis':'Revisió editorial','description':''};sp['depictions'].append(scene)
   scene.update(label=r['place'],locations=[{'lat':r['point'][1],'lng':r['point'][0],'role':r['role'],'source':src.get('point',src.get('place',src.get('role','')))}] if r['point'] else [],basis='Revisió editorial'); rec['navPlace']={'id':uri+'/navplace','type':'FeatureCollection','features':[feature(r['point'],{'label':r['place'],'role':r['role'],'certainty':'editorial','source':scene['locations'][0]['source']})] if r['point'] else []}
+  rec['view']=scene['view']=r.get('view',[])
+  if rec['view']:
+   prop=rec['navPlace']['features'][0]['properties']
+   prop['view']=rec['view']
+   prop['viewSource']=src.get('view',next((c['source'] for p0 in reversed(r.get('history',[])) for c in p0['changes'] if c['key']=='view'),''))
+   if not prop['source']:prop['source']=scene['locations'][0]['source']=prop['viewSource']
  if scene:
   if 'title' in keys:scene['title']=r['title']
   if 'year' in keys:scene['year']=rec['year']
@@ -78,7 +84,7 @@ def publish(p):
   manifest['items'][0]['annotations']=pages
  if manifest:
   if 'title' in keys:manifest['label']=label(r['title']);manifest['items'][0]['label']=label(r['title'])
-  if keys & {'point','place','role'}:manifest['navPlace']=rec['navPlace']
+  if keys & {'point','place','role','view'}:manifest['navPlace']=rec['navPlace']
   if 'rights' in keys:
    if r['rights'] and url(r['rights']):manifest['rights']=r['rights']
    else:manifest.pop('rights',None)
@@ -125,11 +131,11 @@ def process(p):
  # Validate the original submission before attempting reconciliation.
  baseline=copy.deepcopy(r)
  for c in p['changes']:
-  if c['key'] in baseline or c['key']=='genealogy':baseline[c['key']]=c['before']
+  if c['key'] in baseline or c['key'] in ('genealogy','view'):baseline[c['key']]=c['before']
  apply({'records':{p['id']:baseline}},p)
  pending=[]
  for c in p['changes']:
-  k=c['key'];now=r.get(k,[] if k=='genealogy' else None)
+  k=c['key'];now=r.get(k,[] if k in ('genealogy','view') else None)
   if c['after']==now:continue
   if now!=c['before']:
    require(k=='zones','Conflicte de camp: '+k)

@@ -13,10 +13,10 @@ def apply(db,p):
  seen=set()
  for c in p['changes']:
   k=c['key'];v=c['after']
-  check(k in 'title year author kind provider url rights qid notes orig ca place role point zones corners genealogy'.split() and k not in seen,'Camp desconegut o repetit')
+  check(k in 'title year author kind provider url rights qid notes orig ca place role point zones corners genealogy view'.split() and k not in seen,'Camp desconegut o repetit')
   seen.add(k)
   check(len(c['source'].strip())>=4,'Falta la font')
-  if k=='genealogy':r.setdefault(k,[])
+  if k in ('genealogy','view'):r.setdefault(k,[])
   check(r[k]==c['before'],f"Conflicte {p['id']} · {k}")
   if k=='genealogy':
    check(isinstance(v,list),'Relacions incorrectes')
@@ -46,6 +46,15 @@ def apply(db,p):
      check(doc['size'] and isinstance(rect,list) and len(rect)==4 and all(type(n)==int for n in rect),'Fragment incorrecte')
      x,y,w,h=rect
      check(min(x,y)>=0 and min(w,h)>0 and x+w<=doc['size'][0] and y+h<=doc['size'][1],'Fragment fora de la imatge')
+  elif k=='view':
+   check(isinstance(v,list) and len(v) in (0,3) and all(geo(t) and abs(t[1])<=85 for t in v),'Camp de visió incorrecte')
+   if v:
+    o,l,h=v
+    def direction(p):
+     x=math.radians(p[0]-o[0]); y=math.asinh(math.tan(math.radians(p[1])))-math.asinh(math.tan(math.radians(o[1])))
+     check(math.hypot(x,y)*6378137*math.cos(math.radians(o[1]))>=.99,'Límit massa proper')
+     return math.degrees(math.atan2(x,y))
+    check(.099<(direction(h)-direction(l))%360<359.901,'Límits coincidents')
   elif k=='point':check(v is None or geo(v),k)
   elif k=='corners':check(r['size'] and isinstance(v,list) and len(v) in (0,4) and all(map(geo,v)),k)
   elif k=='zones':
@@ -59,6 +68,7 @@ def apply(db,p):
    if k=='qid':check(re.fullmatch('(Q[1-9][0-9]*)?',v),k)
    if k=='title':check(v.strip(),k)
  for c in p['changes']:r[c['key']]=c['after']
+ if r.get('view'):check(r['view'][0]==r['point'] and r['role']=='viewpoint','Conflicte entre el punt i el camp de visió')
  r.setdefault('history',[]).append(p)
 
 if __name__=='__main__':
