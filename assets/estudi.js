@@ -57,10 +57,155 @@ window.resum=rows=>{
 window.tancaFitxa=()=>{if(active){document.title='Atles de Catalunya · Catàleg';const was=byId.get(active);active='';if(was&&$('q').value===atlesCode(was)){$('q').value='';$('quality').value='With images';queueMicrotask(show)}navigate(building()?'/edifici/'+building()+'/':window.entitat?'/'+path+'/':'/',true);setTimeout(()=>window.resum(filterMatches()),0)}};
 window.addEventListener('popstate',()=>location.reload());
 async function copy(b,text){try{await navigator.clipboard.writeText(text);let old=b.textContent;b.textContent='Copiat';setTimeout(()=>b.textContent=old,1300)}catch{prompt('Copia el text',text)}}
+// Guided visits use the coordinates of a single, verified scan.
+function visitaAtles({title,credit,images,stops}){
+ const dialog=document.createElement('dialog');
+ dialog.className='visitaAtles';dialog.setAttribute('aria-label','Visita guiada');
+ dialog.innerHTML=`<style>
+ dialog.visitaAtles[open]{position:fixed;inset:0;margin:0;padding:0;max-width:none;max-height:none;width:100vw;height:100vh;height:100dvh;box-sizing:border-box;border:0;border-radius:0;display:flex;flex-direction:column;color:#f6f1e9;background:#191a19;font:14px/1.3 system-ui,sans-serif;overflow:hidden;color-scheme:dark}
+ .visitaAtles *{box-sizing:border-box}
+ .visitaAtles .va-row{display:flex;align-items:center;gap:12px;padding:12px 22px;flex:none;background:#20211f}
+ .visitaAtles .va-title{flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px;font-weight:550}
+ .visitaAtles .va-mark{display:flex;gap:3px;align-items:center;padding-right:5px}
+ .visitaAtles .va-mark i{display:block;height:21px;width:4px;background:#eb5650}.visitaAtles .va-mark i:last-child{transform:skew(17deg);margin-left:3px}
+ .visitaAtles .va-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:radial-gradient(#383733,#121312)}
+ .visitaAtles canvas{display:block;width:100%;height:100%}
+ .visitaAtles button,.visitaAtles select{border:1px solid #ffffff35;color:#faf7ef;background:#ffffff08;display:inline-flex;align-items:center;justify-content:center;min-width:38px;min-height:38px;border-radius:7px;padding:6px 11px;font:500 14px system-ui;cursor:pointer}
+ .visitaAtles button:hover,.visitaAtles select:hover{background:#ffffff20}.visitaAtles button:focus-visible,.visitaAtles select:focus-visible{outline:2px solid #ffbca0}
+ .visitaAtles select{max-width:25vw;text-overflow:ellipsis}.visitaAtles option{background:#252523;color:white}
+ .visitaAtles .va-play{color:#242420;background:#fff7e9;min-width:100px}.visitaAtles .va-play:hover{background:white}
+ .visitaAtles .va-label,.visitaAtles .va-status{position:absolute;background:#181916f5;border:1px solid #ffffff40;box-shadow:0 5px 25px #0004;color:#fff9eb;padding:10px 16px;border-radius:6px;text-align:center;max-width:90%;z-index:1}
+ .visitaAtles .va-label{top:0;left:0;font:normal clamp(20px,2vw,32px)/1.1 Georgia,serif;pointer-events:none;width:max-content}
+ .visitaAtles .va-label small{display:block;font:500 11px system-ui;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;color:#ffbea4}
+ .visitaAtles .va-status{top:50%;left:50%;transform:translate(-50%,-50%)}
+ .visitaAtles [hidden]{display:none!important}
+ .visitaAtles .va-track{display:flex;gap:4px;background:#20211f;padding:0 20px}
+ .visitaAtles .va-track button{flex:1;min-width:0;position:relative;min-height:18px;height:18px;background:none;border:none;padding:0}
+ .visitaAtles .va-track button:before{content:'';width:100%;height:3px;background:linear-gradient(to right,#ef6157 var(--fill,0%),#ffffff38 var(--fill,0%))}
+ .visitaAtles .va-track button:hover:before{height:6px}
+ .visitaAtles .va-credit{flex:1;text-align:right;color:#cbc6bd;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ .visitaAtles .va-bottom{padding-top:2px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .visitaAtles .va-count{font-variant-numeric:tabular-nums}
+ @media(max-width:730px){.visitaAtles .va-row{gap:6px;padding:8px}.visitaAtles .va-bottom{flex-wrap:wrap;justify-content:center;padding-bottom:max(8px,env(safe-area-inset-bottom))}.visitaAtles .va-credit{flex-basis:100%;text-align:center}.visitaAtles .va-track{padding:0 8px}.visitaAtles .va-play{min-width:82px}.visitaAtles button,.visitaAtles select{font-size:13px;padding:5px 8px}.visitaAtles .va-title{font-size:13px}}
+ </style>
+ <div class="va-row"><span class="va-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="va-title"></span><span class="va-count"></span><button class="va-exit" aria-label="Tanca la visita">Tanca ×</button></div>
+ <div class="va-stage"><canvas></canvas><div class="va-label" role="status" hidden><small></small><span></span></div><div class="va-status" role="status">Carregant la làmina…</div></div>
+ <div class="va-track" aria-label="Parades"></div>
+ <div class="va-row va-bottom"><button class="va-back" aria-label="Parada anterior">←</button><button class="va-play">Pausa</button><button class="va-next" aria-label="Parada següent">→</button><select aria-label="Ves a una parada" class="va-go"></select><select aria-label="Velocitat" class="va-speed"><option value=".65">0,65×</option><option selected value="1">1×</option><option value="1.5">1,5×</option><option value="2">2×</option></select><span class="va-credit"></span></div>`;
+ const get=k=>dialog.querySelector('.va-'+k),stage=get('stage'),label=get('label'),status=get('status'),canvas=stage.querySelector('canvas'),ctx=canvas.getContext('2d');
+ get('title').textContent=title;get('credit').textContent=credit;canvas.setAttribute('aria-label',title);
+ const motion=matchMedia('(prefers-reduced-motion: reduce)');
+ const slides=[null,...stops,null],last=slides.length-1,tracks=[];
+ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=t=>t*t*(3-2*t);
+ let im,idx=0,t=0,raf=0,prev=0,playing=!motion.matches,loaded=false,finished=false,W,H,from,cam,travel,hold;
+ const name=i=>slides[i]?.name||(i?'Final de la visita':'Vista general');
+ slides.forEach((s,i)=>{
+  get('go').add(new Option((s?i+' · ':'')+name(i),i));
+  const b=document.createElement('button');b.title=name(i);b.setAttribute('aria-label',name(i));b.onclick=()=>jump(i);tracks.push(b);get('track').append(b)
+ });
+ function frame(s){
+  const fit=Math.min(W/im.naturalWidth,H/im.naturalHeight);
+  if(!s)return {x:.5,y:.5,k:fit};
+  const k=Math.max(fit,Math.min(fit*13,W*.46/(s.w*im.naturalWidth),H*.37/(s.h*im.naturalHeight),Math.max(2.3,fit*2)));
+  const center=(x,r)=>r>=.5?.5:clamp(x,r,1-r);
+  return {x:center(s.x,W/(2*k*im.naturalWidth)),y:center(s.y-.065*H/(k*im.naturalHeight),H/(2*k*im.naturalHeight)),k}
+ }
+ function render(){
+  if(!loaded||!W||!H)return;
+  let s=slides[idx],dest=frame(s),u=travel?ease(Math.min(1,t/travel)):1;
+  const base=frame(null),distance=Math.hypot((from.x-dest.x)*im.naturalWidth,(from.y-dest.y)*im.naturalHeight);
+  const arc=Math.min(.7,distance*Math.min(from.k,dest.k)/W*.38);
+  cam={x:from.x+(dest.x-from.x)*u,y:from.y+(dest.y-from.y)*u,k:Math.max(base.k,Math.exp(Math.log(from.k)*(1-u)+Math.log(dest.k)*u-arc*Math.sin(Math.PI*u)**2))};
+  const w=cam.k*im.naturalWidth,h=cam.k*im.naturalHeight,left=W/2-cam.x*w,top=H/2-cam.y*h;
+  ctx.clearRect(0,0,W,H);ctx.drawImage(im,left,top,w,h);
+  tracks[idx].style.setProperty('--fill',Math.min(100,100*t/(travel+hold))+'%');
+  label.hidden=!s||t<travel*.77;
+  if(label.hidden)return;
+  const y=top+(s.y-s.h/2)*h,alpha=motion.matches?1:clamp((t-travel*.77)/380,0,1)*clamp((travel+hold-t)/320,0,1);
+  const lw=label.offsetWidth,lh=label.offsetHeight,above=y>lh+47;
+  const x=left+(above?s.pin:s.x)*w,anchor=above?y:Math.min(H-10,y+s.h*h),bx=clamp(x-lw/2,8,W-lw-8),by=clamp(above?anchor-lh-42:anchor+42,6,H-lh-6);
+  label.style.opacity=alpha;label.style.transform='translate('+bx+'px,'+by+'px)';
+  ctx.save();ctx.globalAlpha=alpha;ctx.beginPath();ctx.moveTo(clamp(x,bx+8,bx+lw-8),above?by+lh:by);ctx.lineTo(x,anchor);ctx.strokeStyle='#29241e';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#fff8dc';ctx.lineWidth=1.5;ctx.stroke();
+  ctx.beginPath();ctx.arc(x,anchor,5,0,Math.PI*2);ctx.fillStyle='#ba3027';ctx.fill();ctx.lineWidth=2;ctx.stroke();ctx.restore()
+ }
+ function resize(){
+  W=stage.clientWidth;H=stage.clientHeight;
+  const d=Math.min(2,devicePixelRatio||1);canvas.width=W*d;canvas.height=H*d;ctx.setTransform(d,0,0,d,0,0);
+  if(loaded){from=frame(slides[idx]);travel=0;t=0;render()}
+ }
+ function enter(i){
+  from=cam||frame(null);idx=i;t=0;const s=slides[i];
+  travel=motion.matches||!i?0:i===1||i===last?2600:2050;hold=i===0?1600:i===last?400:4000;
+  get('go').value=i;get('count').textContent=i?(i===last?last-1:i)+' / '+stops.length:'Visita guiada';
+  label.querySelector('span').textContent=name(i);
+  label.querySelector('small').textContent=s?('Parada '+String(i).padStart(2,'0')+(s.uncertain?' · Identificació provisional':'')):'';
+  tracks.forEach((b,j)=>{b.style.setProperty('--fill',j<i?'100%':'0%');b.setAttribute('aria-current',String(i===j))});render()
+ }
+ function control(){
+  cancelAnimationFrame(raf);prev=0;
+  get('play').textContent=finished?'Repeteix':playing?'Pausa':'Reprèn';
+  if(playing&&loaded)raf=requestAnimationFrame(tick)
+ }
+ function tick(now){
+  t+=prev?Math.min(100,now-prev)*Number(get('speed').value):0;prev=now;
+  if(t>=travel+hold){if(idx===last){render();finished=true;playing=false;control();return}enter(idx+1)}
+  render();raf=requestAnimationFrame(tick)
+ }
+ function jump(i){
+  if(!loaded)return;finished=false;enter(clamp(i,0,last));if(!playing){t=travel+400;render()}control()
+ }
+ function toggle(){if(finished){finished=false;enter(0)}playing=!playing;control()}
+ get('exit').onclick=()=>dialog.close();get('play').onclick=toggle;get('go').onchange=e=>jump(+e.target.value);
+ get('back').onclick=()=>jump(idx-1);get('next').onclick=()=>jump(idx+1);
+ dialog.onkeydown=e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(idx+(e.key==='ArrowRight'?1:-1))}else if(e.code==='Space'&&loaded){e.preventDefault();toggle()}};
+ const observer=new ResizeObserver(()=>{if(W!==stage.clientWidth||H!==stage.clientHeight){resize();if(loaded&&!playing){t=480;render()}}});
+ function hide(){if(document.hidden&&playing){playing=false;control()}}
+ document.addEventListener('visibilitychange',hide);
+ dialog.onclose=()=>{cancelAnimationFrame(raf);observer.disconnect();document.removeEventListener('visibilitychange',hide);dialog.remove()};
+ document.body.append(dialog);dialog.showModal();resize();observer.observe(stage);
+ const buttons=dialog.querySelectorAll('button:not(.va-exit),select');buttons.forEach(b=>b.disabled=true);
+ function load(){
+  if(!dialog.open)return;
+  if(!images.length){status.textContent='No s’ha pogut carregar la làmina correcta. ';const retry=document.createElement('button');retry.textContent='Torna-ho a provar';retry.onclick=()=>{images=urls.slice();status.textContent='Carregant…';load()};status.append(retry);return}
+  const next=new Image();let timer=setTimeout(fail,16000);
+  function fail(){clearTimeout(timer);next.onload=next.onerror=null;load()}
+  next.onerror=fail;next.onload=()=>{
+   clearTimeout(timer);if(!dialog.open)return;
+   if(Math.abs(next.naturalWidth/next.naturalHeight/stops[0].ratio-1)>.012)return fail();
+   im=next;status.hidden=true;buttons.forEach(b=>b.disabled=false);resize();loaded=true;enter(0);control();get('play').focus()
+  };next.src=images.shift()
+ }
+ const urls=images.slice();load()
+}
+function tourStops(list,landmarks,source){
+ return list.flatMap(ref=>{
+  const r=ref.region,l=landmarks[ref.landmark];
+  if(!r?.xywh||!l||!source(r.image)||!(r.width>0&&r.height>0))return [];
+  const [x,y,w,h]=r.xywh;
+  if(!(w>0&&h>0&&x>=0&&y>=0&&x+w<=r.width+1&&y+h<=r.height+1))return [];
+  const poly=r.polygon||[],peak=poly.reduce((a,b)=>b[1]<a[1]?b:a,[x+w/2,y+h]);
+  const ridge=poly.filter(p=>p[1]<=peak[1]+h*.04&&Math.abs(p[0]-peak[0])<=w*.35);
+  const pin=(ridge.length?ridge.reduce((a,p)=>a+p[0],0)/ridge.length:x+w/2)/r.width;
+  return [{name:l.name,pin,x:(x+w/2)/r.width,y:(y+h/2)/r.height,w:w/r.width,h:h/r.height,ratio:r.width/r.height,uncertain:/possible|probable|provisional|dubt/i.test(ref.confidence||r.confidence||'')}]
+ }).sort((a,b)=>a.x-b.x||a.y-b.y)
+}
+function addTour(n,bar){
+ const m=media[n.id];if(!m||m.pdf)return;
+ const list=refs(n),src=list.find(v=>v.region?.image&&m.files?.some(u=>mateixaImatge(u,v.region.image)))?.region.image;
+ if(!src)return;
+ const stops=tourStops(list,edificisAtles.landmarks,u=>mateixaImatge(src,u));if(!stops.length)return;
+ const button=btn(bar,'▶  Visita guiada',()=>{
+  const urls=[src.replace(/\/full\/[^/]+\/0\//,'/full/3200,/0/'),src,scanUrl(n.id,1200),$('recordDetailImage').currentSrc];
+  visitaAtles({title:[mapTitle(n),n.dateLabel||n.year].filter(Boolean).join(' · '),credit:[m.provider,m.inv].filter(Boolean).join(' · '),images:[...new Set(urls.filter(u=>mateixaImatge(src,u)))],stops})
+ });
+ button.title=stops.length+(stops.length===1?' parada':' parades');button.style.cssText='background:#a6322c;color:white;border-color:#a6322c'
+}
+
 window.fitxaNova=n=>{
  if(active!==n.id){document.title=mapTitle(n)+' · Atles';navigate(url(n),!!active||!!location.hash);active=n.id}bio.hidden=true;
  const d=D[n.id],id=code(n),canon=location.origin+url(n),source=media[n.id]||institutions[n.id]||{};
  $('recActions')?.remove();let bar=make('section','recActions');bar.id='recActions';$('recordDetailInfo').prepend(bar);
+ addTour(n,bar);
  if(media[n.id])btn(bar,'Compara',()=>compare(n));
  btn(bar,'Copia l’enllaç',e=>copy(e.currentTarget,canon));
  btn(bar,'Cita',e=>copy(e.currentTarget,[d.author,mapTitle(n),n.dateLabel||n.year||'s. d.',source.provider,source.inv,'Atles de Catalunya '+atlesCode(n),canon].filter(Boolean).join('. ')));
