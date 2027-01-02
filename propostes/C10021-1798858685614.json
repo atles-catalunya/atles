@@ -1,0 +1,41 @@
+{
+  "format": "atles-1",
+  "id": "C10021",
+  "code": "30801916000001101001",
+  "image": "https://cartotecadigital.icgc.cat/iiif/2/vistes:1872/full/2200,/0/default.jpg",
+  "author": "hendrik",
+  "date": "2027-01-02T02:58:05.614Z",
+  "changes": [
+    {
+      "key": "point",
+      "before": [
+        2.201,
+        41.363
+      ],
+      "after": [
+        2.192630767822266,
+        41.37011019680486
+      ],
+      "source": "Interpretació de la làmina · Direcció 303.0° · Obertura 94.6°"
+    },
+    {
+      "key": "view",
+      "before": [],
+      "after": [
+        [
+          2.192630767822266,
+          41.37011019680486
+        ],
+        [
+          2.15108871459961,
+          41.362122347091656
+        ],
+        [
+          2.185420989990235,
+          41.401664478962566
+        ]
+      ],
+      "source": "Interpretació de la làmina · Direcció 303.0° · Obertura 94.6°"
+    }
+  ]
+}
